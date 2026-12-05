@@ -1,0 +1,18 @@
+{
+  "generatedAt": "2026-12-05T09:00:54.888Z",
+  "voicedDialogue": {
+    "activeInstalls": 205,
+    "latestVersion": "v1.3.0",
+    "npcsVoiced": 14204,
+    "characterProfiles": 6551
+  },
+  "modrinth": {
+    "totalDownloads": 1284,
+    "projectCount": 2
+  },
+  "github": {
+    "yearsOnGitHub": 10,
+    "contributionsLastYear": 4344,
+    "mergedPrsAllProjects": 622
+  }
+}
