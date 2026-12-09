@@ -4,13 +4,17 @@ import fallbackStats from '../data/live-stats.json';
 import { withAvailableStats } from '../lib/stats.js';
 
 const { items, class: className } = Astro.props;
+const available = withAvailableStats(fallbackStats, items);
 ---
 
-<dl class:list={['stats', className]}>
-  {withAvailableStats(fallbackStats, items).map((item) => (
-    <div>
-      <dt>{item.label}</dt>
-      <dd><Stat path={item.stat} format={item.format} /></dd>
-    </div>
-  ))}
-</dl>
+{available.length > 0 && (
+  <dl class:list={['stats', className]}>
+    {available.map((item) => (
+      <div>
+        <dt>{item.label}</dt>
+        <dd><Stat path={item.stat} format={item.format} /></dd>
+      </div>
+    ))}
+  </dl>
+  <slot />
+)}

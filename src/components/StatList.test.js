@@ -22,4 +22,18 @@ describe('StatList', () => {
     ]);
     expect(html.querySelector('dd').textContent).toMatch(/^\d+$/);
   });
+
+  it('renders its slot after the list', async () => {
+    const html = await render(StatList, { props: { items }, slots: { default: '<p>Live</p>' } });
+    expect(html.querySelector('dl + p').textContent).toBe('Live');
+  });
+
+  it('renders nothing, slot included, when no stat has a value', async () => {
+    const html = await render(StatList, {
+      props: { items: [{ stat: 'nothing.here', label: 'Missing' }] },
+      slots: { default: '<p>Live</p>' },
+    });
+    expect(html.querySelector('dl')).toBeNull();
+    expect(html.querySelector('p')).toBeNull();
+  });
 });

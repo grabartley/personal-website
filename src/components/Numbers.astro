@@ -7,8 +7,9 @@ import numbers from '../data/numbers.json';
 ---
 
 <Section id={numbers.id} heading={numbers.heading}>
-  <StatList items={numbers.stats} class="numbers-stats" />
-  <LiveNote><RichText segments={numbers.caption} /></LiveNote>
+  <StatList items={numbers.stats} class="numbers-stats">
+    <LiveNote><RichText segments={numbers.caption} /></LiveNote>
+  </StatList>
 </Section>
 
 <style>

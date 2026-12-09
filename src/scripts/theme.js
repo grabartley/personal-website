@@ -19,7 +19,7 @@ export function syncThemeColor(doc) {
     meta.name = 'theme-color';
     doc.head.append(meta);
   }
-  meta.content = getComputedStyle(doc.body).backgroundColor;
+  meta.content = doc.defaultView.getComputedStyle(doc.body).backgroundColor;
 }
 
 export function initThemeToggle(doc, button) {

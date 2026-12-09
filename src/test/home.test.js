@@ -28,21 +28,29 @@ describe('home page', () => {
     expect(html.querySelector('main#main')).not.toBeNull();
   });
 
-  it('shows one live note on each project with stats and one under the numbers', async () => {
+  it('shows one live note under every stat list', async () => {
     const html = await render(Home);
-    const projects = [...html.querySelectorAll('#projects article')];
-    expect(projects.length).toBeGreaterThan(0);
-    for (const project of projects) {
-      const notes = project.querySelectorAll('.live-note');
-      expect(notes).toHaveLength(1);
-      expect(notes[0].textContent.trim()).toBe('Live');
+    const lists = [...html.querySelectorAll('#projects dl.stats, #numbers dl.stats')];
+    expect(lists.length).toBeGreaterThan(1);
+    for (const list of lists) {
+      expect(list.nextElementSibling.className).toContain('live-note');
     }
-    expect(html.querySelectorAll('#numbers .live-note')).toHaveLength(1);
+    expect(html.querySelectorAll('.live-note')).toHaveLength(lists.length);
+    expect(html.querySelector('#projects .live-note').textContent.trim()).toBe('Live');
   });
 
   it('sets the about text in the intro style and one body style', async () => {
     const html = await render(Home);
     const classes = [...html.querySelectorAll('#about p')].map((paragraph) => paragraph.className);
     expect(classes).toEqual(['lead', 'prose', 'prose']);
+  });
+
+  it('points the link preview at the social card', async () => {
+    const html = await render(Home);
+    const meta = (property) => html.querySelector(`meta[property="${property}"]`).getAttribute('content');
+    expect(meta('og:image')).toBe('https://grahambartley.com/social-card.png');
+    expect(meta('og:image:width')).toBe('1200');
+    expect(meta('og:image:height')).toBe('630');
+    expect(html.querySelector('meta[name="twitter:card"]').getAttribute('content')).toBe('summary_large_image');
   });
 });
