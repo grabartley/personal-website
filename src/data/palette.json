@@ -1,0 +1,5 @@
+{
+  "bg": { "light": "#f6e4d8", "dark": "#2e0b14" },
+  "ink": { "light": "#4a1220", "dark": "#f6e4d8" },
+  "panel": { "light": "#edd0c0", "dark": "#4a1220" }
+}

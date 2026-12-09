@@ -12,10 +12,20 @@ export function saveTheme(theme) {
   }
 }
 
-export function initThemeToggle(root, button) {
+export function syncThemeColor(doc) {
+  const color = doc.defaultView.getComputedStyle(doc.body).backgroundColor;
+  doc.querySelectorAll('meta[name="theme-color"]').forEach((meta) => {
+    meta.content = color;
+  });
+}
+
+export function initThemeToggle(doc, button) {
+  const root = doc.documentElement;
+  syncThemeColor(doc);
   button?.addEventListener('click', () => {
     const theme = nextTheme(root.dataset.theme);
     root.dataset.theme = theme;
     saveTheme(theme);
+    syncThemeColor(doc);
   });
 }

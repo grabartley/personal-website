@@ -15,7 +15,8 @@ My personal website. One page with my experience, projects and awards, plus a 40
 - `src/lib/` holds the logic that turns that data into what the pages show.
 - `src/scripts/` holds the small browser scripts.
 - `src/components/`, `src/layouts/` and `src/pages/` hold the Astro templates and their styles.
-- `src/styles/global.css` holds the colours, fonts and shared styles.
+- `src/pages/social-card.png.js` draws the link preview image at build time from the name in `site.json` and the portrait.
+- `src/data/palette.json` holds the light and dark colours. `src/styles/global.css` holds the fonts and shared styles.
 - `docs/` is the built site that GitHub Pages serves.
 
 ## Dev Setup
@@ -48,7 +49,7 @@ The numbers on the page are built in from `src/data/live-stats.json`. When the p
 
 ## Git Hooks
 
-`npm install` points Git at the hooks in `.github/hooks/`. The pre-commit hook then runs on every commit. It lints, runs the tests, builds the site and stages the rebuilt `docs/` folder, so the commit always carries the built site.
+`npm install` points Git at the hooks in `.github/hooks/`. The pre-commit hook then runs on every commit. It lints, runs the tests and builds the site from the staged files only, then stages the rebuilt `docs/` folder. The commit always carries the built site, and edits you have not staged stay out of it.
 
 To bypass the hook temporarily, use `git commit --no-verify`.
 

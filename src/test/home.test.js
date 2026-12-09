@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import Home from '../pages/index.astro';
+import palette from '../data/palette.json';
 import { render } from './render.js';
 
 const ids = ['about', 'press', 'experience', 'honours', 'projects', 'numbers', 'contact'];
@@ -26,5 +27,43 @@ describe('home page', () => {
     expect(html.querySelector('h1').textContent.trim()).toBe('Graham Bartley');
     expect(html.querySelector('.skip-link').getAttribute('href')).toBe('#main');
     expect(html.querySelector('main#main')).not.toBeNull();
+  });
+
+  it('shows one live note under every stat list', async () => {
+    const html = await render(Home);
+    const lists = [...html.querySelectorAll('#projects dl.stats, #numbers dl.stats')];
+    expect(lists.length).toBeGreaterThan(1);
+    for (const list of lists) {
+      expect(list.nextElementSibling.className).toContain('live-note');
+    }
+    expect(html.querySelectorAll('.live-note')).toHaveLength(lists.length);
+    expect(html.querySelector('#projects .live-note').textContent.trim()).toBe('Live');
+  });
+
+  it('sets the about text in the intro style and one body style', async () => {
+    const html = await render(Home);
+    const classes = [...html.querySelectorAll('#about p')].map((paragraph) => paragraph.className);
+    expect(classes).toEqual(['lead', 'prose', 'prose']);
+  });
+
+  it('points the link preview at the social card', async () => {
+    const html = await render(Home);
+    const meta = (property) => html.querySelector(`meta[property="${property}"]`).getAttribute('content');
+    expect(meta('og:image')).toBe('https://grahambartley.com/social-card.png');
+    expect(meta('og:image:width')).toBe('1200');
+    expect(meta('og:image:height')).toBe('630');
+    expect(html.querySelector('meta[name="twitter:card"]').getAttribute('content')).toBe('summary_large_image');
+  });
+
+  it('sets the browser bar colour for light and dark from the palette', async () => {
+    const html = await render(Home);
+    const colors = [...html.querySelectorAll('meta[name="theme-color"]')].map((meta) => [
+      meta.getAttribute('media'),
+      meta.getAttribute('content'),
+    ]);
+    expect(colors).toEqual([
+      ['(prefers-color-scheme: light)', palette.bg.light],
+      ['(prefers-color-scheme: dark)', palette.bg.dark],
+    ]);
   });
 });

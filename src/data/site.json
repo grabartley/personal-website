@@ -12,6 +12,11 @@
     "message": "No page to be found here.",
     "action": "Go Home"
   },
+  "socialImage": {
+    "path": "/social-card.png",
+    "width": 1200,
+    "height": 630
+  },
   "liveStatsUrl": "https://raw.githubusercontent.com/grabartley/personal-website/live-stats/live-stats.json",
   "labels": {
     "skipLink": "Skip to content",

@@ -2,6 +2,7 @@
   "id": "projects",
   "navLabel": "Projects",
   "heading": "Projects",
+  "liveLabel": "Live",
   "projects": [
     {
       "title": "Voiced Dialogue",
