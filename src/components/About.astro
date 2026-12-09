@@ -2,12 +2,11 @@
 import Section from './Section.astro';
 import RichText from './RichText.astro';
 import about from '../data/about.json';
-
-const { intro } = Astro.props;
+import { profile } from '../lib/profile.js';
 ---
 
 <Section id={about.id} heading={about.heading}>
-  <p class="lead"><RichText segments={intro} /></p>
+  <p class="lead"><RichText segments={profile.aboutIntro} /></p>
   <p class="prose"><RichText segments={about.education} /></p>
   <p class="approach">{about.approach}</p>
 </Section>

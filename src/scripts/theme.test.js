@@ -1,37 +1,20 @@
-import { beforeEach, describe, expect, it } from 'vitest';
-import { applyInitialTheme, initThemeToggle, nextTheme, THEME_KEY, themeBootScript } from './theme.js';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { THEME_KEY } from '../lib/theme.js';
+import { initThemeToggle, nextTheme, saveTheme } from './theme.js';
 
 const root = document.documentElement;
+const blockStorage = () => vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+  throw new Error('blocked');
+});
 
 beforeEach(() => {
   localStorage.clear();
-  delete root.dataset.theme;
+  root.dataset.theme = 'light';
   document.body.innerHTML = '<button class="theme-toggle" type="button"></button>';
 });
 
-describe('applyInitialTheme', () => {
-  it('uses the saved theme over the system preference', () => {
-    localStorage.setItem(THEME_KEY, 'light');
-    applyInitialTheme(root, localStorage, true, THEME_KEY);
-    expect(root.dataset.theme).toBe('light');
-  });
-
-  it.each([
-    [true, 'dark'],
-    [false, 'light'],
-  ])('follows the system preference (dark: %s) when nothing is saved', (prefersDark, theme) => {
-    applyInitialTheme(root, localStorage, prefersDark, THEME_KEY);
-    expect(root.dataset.theme).toBe(theme);
-    expect(localStorage.getItem(THEME_KEY)).toBeNull();
-  });
-});
-
-describe('themeBootScript', () => {
-  it('applies the saved theme when run as an inline script', () => {
-    localStorage.setItem(THEME_KEY, 'dark');
-    new Function(themeBootScript)();
-    expect(root.dataset.theme).toBe('dark');
-  });
+afterEach(() => {
+  vi.restoreAllMocks();
 });
 
 describe('nextTheme', () => {
@@ -41,11 +24,22 @@ describe('nextTheme', () => {
   });
 });
 
+describe('saveTheme', () => {
+  it('stores the theme', () => {
+    saveTheme('dark');
+    expect(localStorage.getItem(THEME_KEY)).toBe('dark');
+  });
+
+  it('does not throw when storage is blocked', () => {
+    blockStorage();
+    expect(() => saveTheme('dark')).not.toThrow();
+  });
+});
+
 describe('initThemeToggle', () => {
   it('flips and saves the theme on each click', () => {
     const button = document.querySelector('.theme-toggle');
-    root.dataset.theme = 'light';
-    initThemeToggle(root, localStorage, button);
+    initThemeToggle(root, button);
 
     button.click();
     expect(root.dataset.theme).toBe('dark');
@@ -56,7 +50,15 @@ describe('initThemeToggle', () => {
     expect(localStorage.getItem(THEME_KEY)).toBe('light');
   });
 
+  it('still flips the theme when storage is blocked', () => {
+    blockStorage();
+    const button = document.querySelector('.theme-toggle');
+    initThemeToggle(root, button);
+    button.click();
+    expect(root.dataset.theme).toBe('dark');
+  });
+
   it('does nothing without a button', () => {
-    expect(() => initThemeToggle(root, localStorage, null)).not.toThrow();
+    expect(() => initThemeToggle(root, null)).not.toThrow();
   });
 });

@@ -1,7 +1,8 @@
 ---
-import { isExternal, linkAttributes } from '../lib/links.js';
+import Link from './Link.astro';
+import { isExternal } from '../lib/links.js';
 
 const { href, label } = Astro.props;
 ---
 
-<a class="button" {...linkAttributes(href)}>{label}{isExternal(href) && <span aria-hidden="true"> →</span>}</a>
+<Link class="button" href={href}>{label}{isExternal(href) && <span aria-hidden="true"> →</span>}</Link>

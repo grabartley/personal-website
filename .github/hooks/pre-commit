@@ -2,9 +2,8 @@
 set -e
 
 echo "Running pre-commit hook..."
-npm run lint
+npx eslint .
 npm test
 npm run build
-git add -u
 git add docs
 echo "Pre-commit hook completed successfully."

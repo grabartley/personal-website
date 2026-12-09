@@ -1,8 +1,24 @@
-import { defineConfig } from 'vitest/config';
+import { getViteConfig } from 'astro/config';
 
-export default defineConfig({
+export default getViteConfig({
   test: {
-    environment: 'happy-dom',
-    include: ['src/**/*.test.js'],
+    projects: [
+      {
+        extends: true,
+        test: {
+          name: 'browser',
+          environment: 'happy-dom',
+          include: ['src/{lib,scripts}/**/*.test.js'],
+        },
+      },
+      {
+        extends: true,
+        test: {
+          name: 'components',
+          environment: 'node',
+          include: ['src/components/**/*.test.js'],
+        },
+      },
+    ],
   },
 });

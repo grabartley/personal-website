@@ -1,5 +1,3 @@
-export const LIVE_STATS_URL = 'https://raw.githubusercontent.com/grabartley/personal-website/live-stats/live-stats.json';
-
 const formatters = {
   date: (value) => new Date(value).toLocaleDateString('en-US', {
     month: 'long',

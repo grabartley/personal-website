@@ -2,14 +2,13 @@
 import { Image } from 'astro:assets';
 import portrait from '../assets/me.png';
 import site from '../data/site.json';
-
-const { headline } = Astro.props;
+import { profile } from '../lib/profile.js';
 ---
 
 <div class="hero">
   <div>
     <h1>{site.name.split(' ').map((word) => <span>{word} </span>)}</h1>
-    <p class="role">{headline}</p>
+    <p class="role">{profile.headline}</p>
     <p class="degrees label">{site.degrees}</p>
   </div>
   <div class="portrait">

@@ -9,30 +9,35 @@ import Projects from '../components/Projects.astro';
 import Numbers from '../components/Numbers.astro';
 import Contact from '../components/Contact.astro';
 import site from '../data/site.json';
-import experience from '../data/experience.json';
 import contact from '../data/contact.json';
-import { buildProfile, findCurrentRole } from '../lib/employment.js';
+import { profile } from '../lib/profile.js';
 import { buildPersonSchema } from '../lib/seo.js';
-import { navLinks } from '../lib/sections.js';
+import { navLinks, sections } from '../lib/sections.js';
 
-const profile = buildProfile(site.name, experience);
-const personSchema = buildPersonSchema(site, findCurrentRole(experience.entries), contact.links);
+const components = {
+  about: About,
+  press: Press,
+  experience: Experience,
+  honours: Honours,
+  projects: Projects,
+  numbers: Numbers,
+  contact: Contact,
+};
+const personSchema = buildPersonSchema(site, profile.currentRole, contact.links);
 ---
 
 <Base description={profile.metaDescription} homeHref="#top" links={navLinks}>
   <script slot="head" type="application/ld+json" is:inline set:html={JSON.stringify(personSchema)} />
-  <Hero headline={profile.headline} />
-  <About intro={profile.aboutIntro} />
-  <Press />
-  <Experience timeline={profile.timeline} />
-  <Honours />
-  <Projects />
-  <Numbers />
-  <Contact />
+  <Hero />
+  {sections.map(({ id }) => {
+    const Component = components[id];
+    return <Component />;
+  })}
 </Base>
 
 <script>
+  import { liveStatsUrl } from '../data/site.json';
   import { refreshStats } from '../scripts/live-stats.js';
 
-  refreshStats(document);
+  refreshStats(document, liveStatsUrl);
 </script>

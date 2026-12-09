@@ -1,4 +1,4 @@
-import { LIVE_STATS_URL, statText } from '../lib/stats.js';
+import { statText } from '../lib/stats.js';
 
 export function applyStats(root, stats) {
   for (const element of root.querySelectorAll('[data-stat]')) {
@@ -7,9 +7,9 @@ export function applyStats(root, stats) {
   }
 }
 
-export async function refreshStats(root, fetchJson = fetch) {
+export async function refreshStats(root, url, fetchJson = fetch) {
   try {
-    const response = await fetchJson(LIVE_STATS_URL);
+    const response = await fetchJson(url);
     if (response.ok) applyStats(root, await response.json());
   } catch {
     return;

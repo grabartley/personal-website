@@ -2,17 +2,35 @@
   "id": "experience",
   "navLabel": "Experience",
   "heading": "Experience & Education",
-  "betweenRolesHeadline": "Senior Software Engineer | Technical Lead",
+  "labels": {
+    "present": "Present",
+    "betweenRoles": "Senior Software Engineer | Technical Lead"
+  },
+  "about": {
+    "role": "I'm a {title}",
+    "noRole": "I'm a software engineer",
+    "employedConnector": " at ",
+    "pastConnector": ", most recently at ",
+    "ending": "."
+  },
+  "organizations": {
+    "Toast": {
+      "url": "https://pos.toasttab.com/",
+      "mission": "empowering the restaurant community to delight their guests, do what they love, and thrive"
+    },
+    "Yahoo": {
+      "url": "https://www.yahooinc.com/"
+    }
+  },
   "entries": [
     {
       "type": "work",
       "start": "Oct 2026",
       "title": "Staff Software Engineer",
       "organization": "Toast",
-      "organizationUrl": "https://pos.toasttab.com/",
       "aboutBlurb": {
-        "employed": ", contributing to its mission of empowering the restaurant community to delight their guests, do what they love, and thrive.",
-        "past": ", where I contributed to its mission of empowering the restaurant community to delight their guests, do what they love, and thrive."
+        "employed": ", contributing to its mission of {mission}.",
+        "past": ", where I contributed to its mission of {mission}."
       }
     },
     {
@@ -22,7 +40,6 @@
       "title": "Senior Software Engineer (Squad Lead)",
       "headline": "Senior Software Engineer | AI Applications Squad Lead",
       "organization": "Yahoo",
-      "organizationUrl": "https://www.yahooinc.com/",
       "aboutBlurb": {
         "role": "I'm a Senior Software Engineer and Squad Lead",
         "employed": ", delivering scalable, high-performance systems that are core to our advertising platform.",
@@ -37,7 +54,6 @@
       "title": "Software Dev Engineer II (Technical Lead)",
       "headline": "Senior Software Engineer | Technical Lead",
       "organization": "Yahoo",
-      "organizationUrl": "https://www.yahooinc.com/",
       "description": "Leading technical initiatives and engineering teams within Yahoo's Ads Engineering division"
     },
     {
@@ -54,7 +70,6 @@
       "end": "Apr 2023",
       "title": "Software Dev Engineer II",
       "organization": "Yahoo",
-      "organizationUrl": "https://www.yahooinc.com/",
       "description": "Mid-level full stack development (Company transitioned from Verizon Media to Yahoo)"
     },
     {

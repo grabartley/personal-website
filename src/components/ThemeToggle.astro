@@ -1,18 +1,32 @@
+---
+import site from '../data/site.json';
+import { THEMES } from '../lib/theme.js';
+
+const { labels } = site;
+const names = { light: labels.themeLight, dark: labels.themeDark };
+---
+
 <button class="control label theme-toggle" type="button">
-  <span data-switch-to="dark">Dark<span class="visually-hidden"> mode</span></span>
-  <span data-switch-to="light">Light<span class="visually-hidden"> mode</span></span>
+  {THEMES.map((theme) => (
+    <span data-switch-to={theme}>{names[theme]}<span class="visually-hidden">{labels.themeSuffix}</span></span>
+  ))}
 </button>
 
 <style>
-  :global(:root:not([data-theme])) .theme-toggle,
   :global([data-theme='dark']) [data-switch-to='dark'],
   :global([data-theme='light']) [data-switch-to='light'] {
     display: none;
+  }
+
+  @media (scripting: none) {
+    .theme-toggle {
+      display: none;
+    }
   }
 </style>
 
 <script>
   import { initThemeToggle } from '../scripts/theme.js';
 
-  initThemeToggle(document.documentElement, localStorage, document.querySelector('.theme-toggle'));
+  initThemeToggle(document.documentElement, document.querySelector('.theme-toggle'));
 </script>

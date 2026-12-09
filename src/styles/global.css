@@ -51,10 +51,6 @@ a {
   text-underline-offset: 3px;
 }
 
-a:hover {
-  text-decoration-thickness: 3px;
-}
-
 :focus-visible {
   outline: 3px solid var(--ink);
   outline-offset: 3px;
@@ -166,9 +162,15 @@ h2 {
   border: var(--hairline);
 }
 
-.button:hover {
-  background: transparent;
-  color: var(--ink);
+@media (hover: hover) {
+  a:hover {
+    text-decoration-thickness: 3px;
+  }
+
+  .button:hover {
+    background: transparent;
+    color: var(--ink);
+  }
 }
 
 .button-row {

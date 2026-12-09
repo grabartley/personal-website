@@ -7,12 +7,12 @@ const hasLinks = links.length > 0;
 ---
 
 <header>
-  <nav class="nav" aria-label="Main">
+  <nav class="nav" aria-label={site.labels.navigation}>
     <a class="brand" href={homeHref}>{site.name}</a>
     {hasLinks && (
       <button class="control label menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links">
-        <span data-when="closed">Menu</span>
-        <span data-when="open">Close</span>
+        <span data-when="closed">{site.labels.menuOpen}</span>
+        <span data-when="open">{site.labels.menuClose}</span>
       </button>
       <ul id="nav-links" class="links label">
         {links.map((link) => <li><a href={link.href}>{link.label}</a></li>)}
@@ -49,11 +49,6 @@ const hasLinks = links.length > 0;
     text-decoration: none;
   }
 
-  .brand:hover,
-  .links a:hover {
-    text-decoration: underline;
-  }
-
   .nav :global(.control) {
     min-height: 36px;
     border: var(--hairline);
@@ -63,9 +58,16 @@ const hasLinks = links.length > 0;
     cursor: pointer;
   }
 
-  .nav :global(.control:hover) {
-    background: var(--ink);
-    color: var(--bg);
+  @media (hover: hover) {
+    .brand:hover,
+    .links a:hover {
+      text-decoration: underline;
+    }
+
+    .nav :global(.control:hover) {
+      background: var(--ink);
+      color: var(--bg);
+    }
   }
 
   .menu-toggle,
@@ -74,17 +76,17 @@ const hasLinks = links.length > 0;
     display: none;
   }
 
-  @media (max-width: 820px) {
-    :global([data-theme]) .nav {
+  @media (max-width: 820px) and (scripting: enabled) {
+    .nav {
       flex-wrap: nowrap;
       gap: 8px;
     }
 
-    :global([data-theme]) .menu-toggle {
+    .menu-toggle {
       display: inline-block;
     }
 
-    :global([data-theme]) .links {
+    .links {
       display: none;
       position: absolute;
       inset: 100% 0 auto;
@@ -96,11 +98,11 @@ const hasLinks = links.length > 0;
       background: var(--bg);
     }
 
-    :global([data-theme]) .menu-toggle[aria-expanded='true'] + .links {
+    .menu-toggle[aria-expanded='true'] + .links {
       display: flex;
     }
 
-    :global([data-theme]) .links a {
+    .links a {
       display: block;
       border-top: var(--hairline);
       padding: 14px 0;

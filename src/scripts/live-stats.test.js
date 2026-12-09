@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { LIVE_STATS_URL } from '../lib/stats.js';
 import { applyStats, refreshStats } from './live-stats.js';
 
+const url = 'https://stats.test/live.json';
 const stats = { generatedAt: '2026-11-02T10:00:00.000Z', plugin: { installs: 2500 } };
 const text = (selector) => document.querySelector(selector).textContent;
 
@@ -31,18 +31,18 @@ describe('applyStats', () => {
 describe('refreshStats', () => {
   it('fetches the live stats and applies them', async () => {
     const fetchJson = vi.fn().mockResolvedValue({ ok: true, json: async () => stats });
-    await refreshStats(document, fetchJson);
-    expect(fetchJson).toHaveBeenCalledWith(LIVE_STATS_URL);
+    await refreshStats(document, url, fetchJson);
+    expect(fetchJson).toHaveBeenCalledWith(url);
     expect(text('#installs')).toBe('2,500');
   });
 
   it('keeps the built values when the response is not ok', async () => {
-    await refreshStats(document, vi.fn().mockResolvedValue({ ok: false }));
+    await refreshStats(document, url, vi.fn().mockResolvedValue({ ok: false }));
     expect(text('#installs')).toBe('206');
   });
 
   it('keeps the built values when the request fails', async () => {
-    await refreshStats(document, vi.fn().mockRejectedValue(new Error('offline')));
+    await refreshStats(document, url, vi.fn().mockRejectedValue(new Error('offline')));
     expect(text('#installs')).toBe('206');
   });
 });

@@ -1,11 +1,11 @@
 ---
 import site from '../data/site.json';
-import { linkAttributes } from '../lib/links.js';
+import Link from './Link.astro';
 ---
 
 <footer class="footer label">
   <p>{site.name} <span data-current-year>{new Date().getFullYear()}</span></p>
-  <p>{site.host.prefix}<a {...linkAttributes(site.host.href)}>{site.host.label}</a></p>
+  <p>{site.host.prefix}<Link href={site.host.href}>{site.host.label}</Link></p>
 </footer>
 
 <style>

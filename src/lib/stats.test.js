@@ -2,7 +2,8 @@ import { describe, expect, it } from 'vitest';
 import fallbackStats from '../data/live-stats.json';
 import numbers from '../data/numbers.json';
 import projects from '../data/projects.json';
-import { LIVE_STATS_URL, readStat, statText, withAvailableStats } from './stats.js';
+import site from '../data/site.json';
+import { readStat, statText, withAvailableStats } from './stats.js';
 
 const stats = {
   generatedAt: '2026-10-06T23:59:00.000Z',
@@ -76,6 +77,6 @@ describe('site data', () => {
   });
 
   it('reads live stats over https', () => {
-    expect(new URL(LIVE_STATS_URL).protocol).toBe('https:');
+    expect(new URL(site.liveStatsUrl).protocol).toBe('https:');
   });
 });

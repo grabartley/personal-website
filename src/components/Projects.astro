@@ -7,16 +7,19 @@ import ButtonRow from './ButtonRow.astro';
 import data from '../data/projects.json';
 
 const banners = import.meta.glob('../assets/projects/*', { eager: true, import: 'default' });
-const bannerFor = (project) => banners[`../assets/projects/${project.banner}`];
+const projects = data.projects.map((project) => ({
+  ...project,
+  image: banners[`../assets/projects/${project.banner}`],
+}));
 ---
 
 <Section id={data.id} heading={data.heading}>
-  {data.projects.map((project) => (
+  {projects.map((project) => (
     <article>
       <img
-        src={bannerFor(project).src}
-        width={bannerFor(project).width}
-        height={bannerFor(project).height}
+        src={project.image.src}
+        width={project.image.width}
+        height={project.image.height}
         alt={project.bannerAlt}
         loading="lazy"
         decoding="async"

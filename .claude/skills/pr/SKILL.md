@@ -5,10 +5,10 @@ description: Create a PR for the personal-website repo using a git worktree bran
 
 ## Workflow
 
-1. `git fetch origin master` — get latest master
+1. `git fetch origin master`: get latest master
 2. `git worktree add -b <branch-name> ../personal-website-<branch-name> origin/master`
    - Branch name: short kebab-case describing the change (e.g. `add-sr-press-feature`)
-3. `cd ../personal-website-<branch-name>` — make all changes in the worktree
+3. `cd ../personal-website-<branch-name>`: make all changes in the worktree
 4. Verify with Playwright before committing:
    - Run `npm run dev -- --port 5199` in the worktree (background)
    - Use the Playwright MCP tools to load every changed page and check structure and style render correctly (screenshot and read back the images, don't just check the DOM)
@@ -33,7 +33,7 @@ description: Create a PR for the personal-website repo using a git worktree bran
 ## Conventions
 
 - Always branch from latest `master`, never from `dev`
-- Use a fresh worktree per PR — don't reuse worktrees across branches
+- Use a fresh worktree per PR: don't reuse worktrees across branches
 - Worktree path: `../personal-website-<branch-name>` (sibling directory)
 - Branch names: kebab-case (e.g. `fix-mobile-nav`, `add-dark-mode`)
 - Commit messages: lowercase present tense, no period at end

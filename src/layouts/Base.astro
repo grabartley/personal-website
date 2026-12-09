@@ -8,7 +8,7 @@ import interUrl from '@fontsource-variable/inter/files/inter-latin-wght-normal.w
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import site from '../data/site.json';
-import { themeBootScript } from '../scripts/theme.js';
+import { themeBootScript } from '../lib/theme-boot.js';
 
 const { title = site.name, description, homeHref, links, noindex = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
@@ -33,7 +33,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <slot name="head" />
   </head>
   <body>
-    <a class="skip-link button" href="#main">Skip to content</a>
+    <a class="skip-link button" href="#main">{site.labels.skipLink}</a>
     <div class="wrap">
       <SiteHeader homeHref={homeHref} links={links} />
       <main id="main">

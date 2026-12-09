@@ -9,7 +9,7 @@ import press from '../data/press.json';
     <blockquote>"{press.quote}"</blockquote>
     <figcaption>
       <cite>{press.article}</cite>
-      <p class="label">{press.source} · {press.date}</p>
+      <p class="label">{press.byline}</p>
     </figcaption>
   </figure>
   <p class="action"><ButtonLink {...press.link} /></p>
