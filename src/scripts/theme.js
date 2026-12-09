@@ -12,10 +12,23 @@ export function saveTheme(theme) {
   }
 }
 
-export function initThemeToggle(root, button) {
+export function syncThemeColor(doc) {
+  let meta = doc.querySelector('meta[name="theme-color"]');
+  if (!meta) {
+    meta = doc.createElement('meta');
+    meta.name = 'theme-color';
+    doc.head.append(meta);
+  }
+  meta.content = getComputedStyle(doc.body).backgroundColor;
+}
+
+export function initThemeToggle(doc, button) {
+  const root = doc.documentElement;
+  syncThemeColor(doc);
   button?.addEventListener('click', () => {
     const theme = nextTheme(root.dataset.theme);
     root.dataset.theme = theme;
     saveTheme(theme);
+    syncThemeColor(doc);
   });
 }

@@ -1,0 +1,58 @@
+<p class="live-note">
+  <span class="live-dot" aria-hidden="true"></span><slot />
+</p>
+
+<style>
+  .live-note {
+    margin-top: 16px;
+    font-size: 0.875rem;
+  }
+
+  .live-dot {
+    position: relative;
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    margin-right: 8px;
+    border-radius: 50%;
+    background: var(--soft);
+  }
+
+  .live-dot::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: var(--soft);
+    opacity: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .live-dot {
+      animation: live-blink 1.6s steps(1) infinite;
+    }
+
+    .live-dot::after {
+      animation: live-ping 1.6s cubic-bezier(0, 0, 0.2, 1) infinite;
+    }
+  }
+
+  @keyframes live-blink {
+    50% {
+      opacity: 0.4;
+    }
+  }
+
+  @keyframes live-ping {
+    0% {
+      transform: scale(1);
+      opacity: 0.6;
+    }
+
+    80%,
+    100% {
+      transform: scale(2.8);
+      opacity: 0;
+    }
+  }
+</style>

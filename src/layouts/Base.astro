@@ -12,6 +12,7 @@ import { themeBootScript } from '../lib/theme-boot.js';
 
 const { title = site.name, description, homeHref, links, noindex = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, site.url);
+const { socialImage } = site;
 ---
 
 <!doctype html>
@@ -26,6 +27,11 @@ const canonical = new URL(Astro.url.pathname, site.url);
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL(socialImage.path, site.url)} />
+    <meta property="og:image:width" content={socialImage.width} />
+    <meta property="og:image:height" content={socialImage.height} />
+    <meta property="og:image:alt" content={site.name} />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preload" href={frauncesUrl} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={interUrl} as="font" type="font/woff2" crossorigin />

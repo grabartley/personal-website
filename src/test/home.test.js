@@ -27,4 +27,22 @@ describe('home page', () => {
     expect(html.querySelector('.skip-link').getAttribute('href')).toBe('#main');
     expect(html.querySelector('main#main')).not.toBeNull();
   });
+
+  it('shows one live note on each project with stats and one under the numbers', async () => {
+    const html = await render(Home);
+    const projects = [...html.querySelectorAll('#projects article')];
+    expect(projects.length).toBeGreaterThan(0);
+    for (const project of projects) {
+      const notes = project.querySelectorAll('.live-note');
+      expect(notes).toHaveLength(1);
+      expect(notes[0].textContent.trim()).toBe('Live');
+    }
+    expect(html.querySelectorAll('#numbers .live-note')).toHaveLength(1);
+  });
+
+  it('sets the about text in the intro style and one body style', async () => {
+    const html = await render(Home);
+    const classes = [...html.querySelectorAll('#about p')].map((paragraph) => paragraph.className);
+    expect(classes).toEqual(['lead', 'prose', 'prose']);
+  });
 });

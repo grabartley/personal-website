@@ -17,7 +17,7 @@ description: Create a PR for the personal-website repo using a git worktree bran
    - Stop the dev server and delete screenshot artifacts (`.playwright-mcp/`, stray `.png` files) before staging
 5. Stage: `git add <files>`
 6. Commit: `git commit -m "<short lowercase descriptive present tense message>"`
-   - Pre-commit hook runs automatically: lint, tests, build, then it stages `docs/`
+   - Pre-commit hook runs automatically: lint, tests and build from the staged files only, then it stages `docs/`
    - Let it finish
 7. Push: `git push origin <branch-name>`
 8. Publish the screenshots to the `pr-assets` branch so the PR body can embed them:
