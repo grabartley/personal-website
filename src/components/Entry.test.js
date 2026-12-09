@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import Entry from './Entry.astro';
-import { render } from './render.js';
+import { render } from '../test/render.js';
 
 const text = (html, selector) => html.querySelector(selector)?.textContent;
 

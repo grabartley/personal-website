@@ -1,13 +1,16 @@
-import { THEME_KEY, THEMES } from './theme.js';
+import { DARK, LIGHT, THEME_KEY } from './theme.js';
 
-export function applyInitialTheme(root, prefersDark, key, themes) {
+export function applyInitialTheme(root, prefersDark, key, light, dark) {
   let saved;
   try {
     saved = localStorage.getItem(key);
   } catch {
     saved = null;
   }
-  root.dataset.theme = themes.includes(saved) ? saved : themes[Number(prefersDark)];
+  const preferred = prefersDark ? dark : light;
+  root.dataset.theme = saved === light || saved === dark ? saved : preferred;
 }
 
-export const themeBootScript = `(${applyInitialTheme})(document.documentElement, matchMedia('(prefers-color-scheme: dark)').matches, ${JSON.stringify(THEME_KEY)}, ${JSON.stringify(THEMES)});`;
+const bootArguments = [THEME_KEY, LIGHT, DARK].map((value) => JSON.stringify(value)).join(', ');
+
+export const themeBootScript = `(${applyInitialTheme})(document.documentElement, matchMedia('(prefers-color-scheme: dark)').matches, ${bootArguments});`;

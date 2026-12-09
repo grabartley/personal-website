@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import ButtonLink from './ButtonLink.astro';
-import { render } from './render.js';
+import { render } from '../test/render.js';
 
 describe('ButtonLink', () => {
   it('adds a decorative arrow to an outside link', async () => {

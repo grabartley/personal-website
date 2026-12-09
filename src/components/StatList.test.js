@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import StatList from './StatList.astro';
-import { render } from './render.js';
+import { render } from '../test/render.js';
 
 const items = [
   { stat: 'github.yearsOnGitHub', label: 'Years on GitHub' },

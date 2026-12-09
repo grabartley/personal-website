@@ -1,7 +1,7 @@
-import { THEME_KEY } from '../lib/theme.js';
+import { DARK, LIGHT, THEME_KEY } from '../lib/theme.js';
 
 export function nextTheme(current) {
-  return current === 'dark' ? 'light' : 'dark';
+  return current === DARK ? LIGHT : DARK;
 }
 
 export function saveTheme(theme) {

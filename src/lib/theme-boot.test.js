@@ -1,9 +1,9 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { THEME_KEY, THEMES } from './theme.js';
+import { DARK, LIGHT, THEME_KEY } from './theme.js';
 import { applyInitialTheme, themeBootScript } from './theme-boot.js';
 
 const root = document.documentElement;
-const apply = (prefersDark) => applyInitialTheme(root, prefersDark, THEME_KEY, THEMES);
+const apply = (prefersDark) => applyInitialTheme(root, prefersDark, THEME_KEY, LIGHT, DARK);
 
 beforeEach(() => {
   localStorage.clear();

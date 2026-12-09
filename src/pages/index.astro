@@ -9,30 +9,34 @@ import Projects from '../components/Projects.astro';
 import Numbers from '../components/Numbers.astro';
 import Contact from '../components/Contact.astro';
 import site from '../data/site.json';
+import about from '../data/about.json';
+import press from '../data/press.json';
+import experience from '../data/experience.json';
+import honours from '../data/honours.json';
+import projects from '../data/projects.json';
+import numbers from '../data/numbers.json';
 import contact from '../data/contact.json';
 import { profile } from '../lib/profile.js';
 import { buildPersonSchema } from '../lib/seo.js';
-import { navLinks, sections } from '../lib/sections.js';
+import { toNavLinks } from '../lib/sections.js';
 
-const components = {
-  about: About,
-  press: Press,
-  experience: Experience,
-  honours: Honours,
-  projects: Projects,
-  numbers: Numbers,
-  contact: Contact,
-};
+const sections = [
+  { data: about, Component: About },
+  { data: press, Component: Press },
+  { data: experience, Component: Experience },
+  { data: honours, Component: Honours },
+  { data: projects, Component: Projects },
+  { data: numbers, Component: Numbers },
+  { data: contact, Component: Contact },
+];
+const navLinks = toNavLinks(sections.map(({ data }) => data));
 const personSchema = buildPersonSchema(site, profile.currentRole, contact.links);
 ---
 
 <Base description={profile.metaDescription} homeHref="#top" links={navLinks}>
   <script slot="head" type="application/ld+json" is:inline set:html={JSON.stringify(personSchema)} />
   <Hero />
-  {sections.map(({ id }) => {
-    const Component = components[id];
-    return <Component />;
-  })}
+  {sections.map(({ Component }) => <Component />)}
 </Base>
 
 <script>

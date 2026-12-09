@@ -11,7 +11,7 @@ import site from '../data/site.json';
 import { themeBootScript } from '../lib/theme-boot.js';
 
 const { title = site.name, description, homeHref, links, noindex = false } = Astro.props;
-const canonical = new URL(Astro.url.pathname, Astro.site);
+const canonical = new URL(Astro.url.pathname, site.url);
 ---
 
 <!doctype html>

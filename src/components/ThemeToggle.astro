@@ -1,14 +1,17 @@
 ---
 import site from '../data/site.json';
-import { THEMES } from '../lib/theme.js';
+import { DARK, LIGHT } from '../lib/theme.js';
 
 const { labels } = site;
-const names = { light: labels.themeLight, dark: labels.themeDark };
+const options = [
+  { theme: DARK, label: labels.themeDark },
+  { theme: LIGHT, label: labels.themeLight },
+];
 ---
 
 <button class="control label theme-toggle" type="button">
-  {THEMES.map((theme) => (
-    <span data-switch-to={theme}>{names[theme]}<span class="visually-hidden">{labels.themeSuffix}</span></span>
+  {options.map(({ theme, label }) => (
+    <span data-switch-to={theme}>{label}<span class="visually-hidden">{labels.themeSuffix}</span></span>
   ))}
 </button>
 

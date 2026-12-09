@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import RichText from './RichText.astro';
-import { render } from './render.js';
+import { render } from '../test/render.js';
 
 const segments = [
   'Read ',

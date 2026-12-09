@@ -1,9 +1,7 @@
 .DS_Store
 node_modules/
-dist/
 .astro/
 npm-debug.log*
-.eslintcache
 .idea
 .claude/worktrees/
 .claude/tmp/

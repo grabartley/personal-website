@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import Link from './Link.astro';
-import { render } from './render.js';
+import { render } from '../test/render.js';
 
 describe('Link', () => {
   it('opens an outside link in a new tab and says so to screen readers', async () => {
