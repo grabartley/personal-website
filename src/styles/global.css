@@ -1,8 +1,5 @@
 :root {
   color-scheme: light dark;
-  --bg: light-dark(#f6e4d8, #2e0b14);
-  --ink: light-dark(#4a1220, #f6e4d8);
-  --panel: light-dark(#edd0c0, #4a1220);
   --soft: #e8a48c;
   --serif: 'Fraunces Variable', Georgia, 'Times New Roman', serif;
   --sans: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;

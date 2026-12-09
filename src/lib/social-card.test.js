@@ -11,7 +11,8 @@ function findAll(node, matches, found = []) {
 }
 
 describe('socialCardMarkup', () => {
-  const card = socialCardMarkup({ name: 'Ada Lovelace', portrait });
+  const colors = { bg: '#fff', ink: '#111', panel: '#ccc' };
+  const card = socialCardMarkup({ name: 'Ada Lovelace', portrait, colors });
 
   it('puts each word of the name on its own line', () => {
     const lines = findAll(card, (node) => typeof node.props.children === 'string');
@@ -26,7 +27,8 @@ describe('socialCardMarkup', () => {
     expect(photo.props.style.filter).toBeUndefined();
   });
 
-  it('fills the whole card', () => {
-    expect(card.props.style).toMatchObject({ width: '100%', height: '100%' });
+  it('fills the whole card with the given colours', () => {
+    expect(card.props.style).toMatchObject({ width: '100%', height: '100%', background: '#fff', color: '#111' });
+    expect(findAll(card, (node) => node.props.style?.background === '#ccc')).toHaveLength(1);
   });
 });

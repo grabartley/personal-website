@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import Home from '../pages/index.astro';
+import palette from '../data/palette.json';
 import { render } from './render.js';
 
 const ids = ['about', 'press', 'experience', 'honours', 'projects', 'numbers', 'contact'];
@@ -52,5 +53,17 @@ describe('home page', () => {
     expect(meta('og:image:width')).toBe('1200');
     expect(meta('og:image:height')).toBe('630');
     expect(html.querySelector('meta[name="twitter:card"]').getAttribute('content')).toBe('summary_large_image');
+  });
+
+  it('sets the browser bar colour for light and dark from the palette', async () => {
+    const html = await render(Home);
+    const colors = [...html.querySelectorAll('meta[name="theme-color"]')].map((meta) => [
+      meta.getAttribute('media'),
+      meta.getAttribute('content'),
+    ]);
+    expect(colors).toEqual([
+      ['(prefers-color-scheme: light)', palette.bg.light],
+      ['(prefers-color-scheme: dark)', palette.bg.dark],
+    ]);
   });
 });

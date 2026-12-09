@@ -2,6 +2,9 @@ import { readFile } from 'node:fs/promises';
 import satori from 'satori';
 import sharp from 'sharp';
 import site from '../data/site.json';
+import palette from '../data/palette.json';
+import { colorsFor } from '../lib/palette.js';
+import { LIGHT } from '../lib/theme.js';
 import { socialCardMarkup } from '../lib/social-card.js';
 
 const FONT_PATH = 'src/assets/fonts/fraunces-display-bold.woff';
@@ -16,7 +19,7 @@ export async function GET() {
     width: size.width,
     height: size.height,
   };
-  const svg = await satori(socialCardMarkup({ name: site.name, portrait }), {
+  const svg = await satori(socialCardMarkup({ name: site.name, portrait, colors: colorsFor(palette, LIGHT) }), {
     width,
     height,
     fonts: [{ name: 'Fraunces', data: font, weight: 700, style: 'normal' }],

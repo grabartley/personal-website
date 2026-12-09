@@ -13,13 +13,10 @@ export function saveTheme(theme) {
 }
 
 export function syncThemeColor(doc) {
-  let meta = doc.querySelector('meta[name="theme-color"]');
-  if (!meta) {
-    meta = doc.createElement('meta');
-    meta.name = 'theme-color';
-    doc.head.append(meta);
-  }
-  meta.content = doc.defaultView.getComputedStyle(doc.body).backgroundColor;
+  const color = doc.defaultView.getComputedStyle(doc.body).backgroundColor;
+  doc.querySelectorAll('meta[name="theme-color"]').forEach((meta) => {
+    meta.content = color;
+  });
 }
 
 export function initThemeToggle(doc, button) {

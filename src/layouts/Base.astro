@@ -8,6 +8,9 @@ import interUrl from '@fontsource-variable/inter/files/inter-latin-wght-normal.w
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import site from '../data/site.json';
+import palette from '../data/palette.json';
+import { paletteCss } from '../lib/palette.js';
+import { DARK, LIGHT } from '../lib/theme.js';
 import { themeBootScript } from '../lib/theme-boot.js';
 
 const { title = site.name, description, homeHref, links, noindex = false } = Astro.props;
@@ -32,6 +35,10 @@ const { socialImage } = site;
     <meta property="og:image:height" content={socialImage.height} />
     <meta property="og:image:alt" content={site.name} />
     <meta name="twitter:card" content="summary_large_image" />
+    {[LIGHT, DARK].map((scheme) => (
+      <meta name="theme-color" media={`(prefers-color-scheme: ${scheme})`} content={palette.bg[scheme]} />
+    ))}
+    <style is:inline set:html={paletteCss(palette)} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preload" href={frauncesUrl} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={interUrl} as="font" type="font/woff2" crossorigin />

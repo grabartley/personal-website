@@ -11,7 +11,7 @@ const themeColors = () => [...document.querySelectorAll('meta[name="theme-color"
 
 beforeEach(() => {
   localStorage.clear();
-  document.head.innerHTML = '<style>body { background: rgb(1, 2, 3); } [data-theme="dark"] body { background: rgb(4, 5, 6); }</style>';
+  document.head.innerHTML = '<meta name="theme-color" media="(prefers-color-scheme: light)" content="#fff"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000"><style>body { background: rgb(1, 2, 3); } [data-theme="dark"] body { background: rgb(4, 5, 6); }</style>';
   root.dataset.theme = 'light';
   document.body.innerHTML = '<button class="theme-toggle" type="button"></button>';
 });
@@ -40,16 +40,16 @@ describe('saveTheme', () => {
 });
 
 describe('syncThemeColor', () => {
-  it('adds a theme colour that matches the page background', () => {
+  it('sets every theme colour to the page background', () => {
     syncThemeColor(document);
-    expect(themeColors()).toEqual(['rgb(1, 2, 3)']);
+    expect(themeColors()).toEqual(['rgb(1, 2, 3)', 'rgb(1, 2, 3)']);
   });
 
-  it('updates the existing theme colour instead of adding another', () => {
+  it('follows the theme when it changes', () => {
     syncThemeColor(document);
     root.dataset.theme = 'dark';
     syncThemeColor(document);
-    expect(themeColors()).toEqual(['rgb(4, 5, 6)']);
+    expect(themeColors()).toEqual(['rgb(4, 5, 6)', 'rgb(4, 5, 6)']);
   });
 });
 
@@ -57,10 +57,10 @@ describe('initThemeToggle', () => {
   it('sets the theme colour on load and after each click', () => {
     const button = document.querySelector('.theme-toggle');
     initThemeToggle(document, button);
-    expect(themeColors()).toEqual(['rgb(1, 2, 3)']);
+    expect(themeColors()).toEqual(['rgb(1, 2, 3)', 'rgb(1, 2, 3)']);
 
     button.click();
-    expect(themeColors()).toEqual(['rgb(4, 5, 6)']);
+    expect(themeColors()).toEqual(['rgb(4, 5, 6)', 'rgb(4, 5, 6)']);
   });
 
   it('flips and saves the theme on each click', () => {

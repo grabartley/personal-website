@@ -16,7 +16,7 @@ My personal website. One page with my experience, projects and awards, plus a 40
 - `src/scripts/` holds the small browser scripts.
 - `src/components/`, `src/layouts/` and `src/pages/` hold the Astro templates and their styles.
 - `src/pages/social-card.png.js` draws the link preview image at build time from the name in `site.json` and the portrait.
-- `src/styles/global.css` holds the colours, fonts and shared styles.
+- `src/data/palette.json` holds the light and dark colours. `src/styles/global.css` holds the fonts and shared styles.
 - `docs/` is the built site that GitHub Pages serves.
 
 ## Dev Setup
