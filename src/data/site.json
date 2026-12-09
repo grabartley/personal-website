@@ -1,0 +1,26 @@
+{
+  "name": "Graham Bartley",
+  "url": "https://grahambartley.com",
+  "degrees": "M.Sc. (1st) (2024), B.Sc. (1st) (2018) @ Dublin City University (DCU)",
+  "host": {
+    "prefix": "Hosted by ",
+    "label": "GitHub Pages",
+    "href": "https://pages.github.com/"
+  },
+  "notFound": {
+    "title": "404",
+    "message": "No page to be found here.",
+    "action": "Go Home"
+  },
+  "liveStatsUrl": "https://raw.githubusercontent.com/grabartley/personal-website/live-stats/live-stats.json",
+  "labels": {
+    "skipLink": "Skip to content",
+    "navigation": "Main",
+    "menuOpen": "Menu",
+    "menuClose": "Close",
+    "themeDark": "Dark",
+    "themeLight": "Light",
+    "themeSuffix": " mode",
+    "newTab": " (opens in a new tab)"
+  }
+}

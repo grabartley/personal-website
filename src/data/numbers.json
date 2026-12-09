@@ -1,0 +1,17 @@
+{
+  "id": "numbers",
+  "navLabel": "Numbers",
+  "heading": "By the Numbers",
+  "stats": [
+    { "stat": "voicedDialogue.activeInstalls", "label": "Active RuneLite plugin installs" },
+    { "stat": "modrinth.totalDownloads", "label": "Minecraft mod downloads" },
+    { "stat": "github.mergedPrsAllProjects", "label": "Merged pull requests across projects" },
+    { "stat": "github.contributionsLastYear", "label": "GitHub contributions in the past year" },
+    { "stat": "github.yearsOnGitHub", "label": "Years on GitHub" }
+  ],
+  "caption": [
+    "Pulled live from the RuneLite Plugin Hub, Modrinth, and GitHub. Last updated ",
+    { "stat": "generatedAt", "format": "date" },
+    "."
+  ]
+}

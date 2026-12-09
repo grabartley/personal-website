@@ -1,0 +1,9 @@
+---
+import ButtonLink from './ButtonLink.astro';
+
+const { links } = Astro.props;
+---
+
+<ul class="button-row">
+  {links.map((link) => <li><ButtonLink {...link} /></li>)}
+</ul>

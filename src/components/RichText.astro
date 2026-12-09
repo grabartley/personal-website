@@ -1,0 +1,14 @@
+---
+import Link from './Link.astro';
+import Stat from './Stat.astro';
+
+const { segments } = Astro.props;
+---
+
+{segments.map((segment) => {
+  if (typeof segment === 'string') return segment;
+  if (segment.stat) return <Stat path={segment.stat} format={segment.format} />;
+  if (segment.href) return <Link href={segment.href}>{segment.text}</Link>;
+  if (segment.emphasis) return <em>{segment.text}</em>;
+  return segment.text;
+})}

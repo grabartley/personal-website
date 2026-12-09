@@ -1,0 +1,10 @@
+{
+  "id": "contact",
+  "navLabel": "Contact",
+  "heading": "Get In Touch",
+  "message": "I'm always open to discussing new opportunities and interesting projects.",
+  "links": [
+    { "label": "LinkedIn", "href": "https://ie.linkedin.com/pub/graham-bartley/ba/590/511" },
+    { "label": "GitHub", "href": "https://github.com/grabartley" }
+  ]
+}

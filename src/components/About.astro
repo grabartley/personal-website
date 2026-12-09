@@ -1,0 +1,23 @@
+---
+import Section from './Section.astro';
+import RichText from './RichText.astro';
+import about from '../data/about.json';
+import { profile } from '../lib/profile.js';
+---
+
+<Section id={about.id} heading={about.heading}>
+  <p class="lead"><RichText segments={profile.aboutIntro} /></p>
+  <p class="prose"><RichText segments={about.education} /></p>
+  <p class="approach">{about.approach}</p>
+</Section>
+
+<style>
+  p + p {
+    margin-top: 24px;
+  }
+
+  .approach {
+    max-width: 52ch;
+    font: italic 400 1.3125rem/1.45 var(--serif);
+  }
+</style>

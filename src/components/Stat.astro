@@ -1,0 +1,8 @@
+---
+import fallbackStats from '../data/live-stats.json';
+import { statText } from '../lib/stats.js';
+
+const { path, format } = Astro.props;
+---
+
+<span data-stat={path} data-stat-format={format}>{statText(fallbackStats, path, format)}</span>

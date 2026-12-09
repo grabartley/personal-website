@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <style>
+    rect { fill: #4a1220; }
+    text { fill: #f6e4d8; font: 700 22px Georgia, 'Times New Roman', serif; }
+  </style>
+  <rect width="32" height="32" />
+  <text x="16" y="24" text-anchor="middle">G</text>
+</svg>

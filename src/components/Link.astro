@@ -1,0 +1,8 @@
+---
+import site from '../data/site.json';
+import { isExternal, linkAttributes } from '../lib/links.js';
+
+const { href, class: className } = Astro.props;
+---
+
+<a class={className} {...linkAttributes(href)}><slot />{isExternal(href) && <span class="visually-hidden">{site.labels.newTab}</span>}</a>

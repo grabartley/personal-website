@@ -1,0 +1,12 @@
+{
+  "id": "press",
+  "navLabel": "Press",
+  "heading": "Press & Features",
+  "quote": "\"The best engineers I've worked with aren't the ones who know everything. They're the ones who learn quickly and aren't embarrassed to be a beginner at something new.\"",
+  "article": "What skills drive a senior software engineer's work at Yahoo?",
+  "byline": "Silicon Republic · April 2026",
+  "link": {
+    "label": "Read the full interview",
+    "href": "https://www.siliconrepublic.com/people/skills-senior-software-engineer-work-yahoo-leadership-productivity"
+  }
+}

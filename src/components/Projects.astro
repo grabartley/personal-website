@@ -1,0 +1,68 @@
+---
+import Section from './Section.astro';
+import Entry from './Entry.astro';
+import RichText from './RichText.astro';
+import StatList from './StatList.astro';
+import ButtonRow from './ButtonRow.astro';
+import data from '../data/projects.json';
+
+const banners = import.meta.glob('../assets/projects/*', { eager: true, import: 'default' });
+const projects = data.projects.map((project) => ({
+  ...project,
+  image: banners[`../assets/projects/${project.banner}`],
+}));
+---
+
+<Section id={data.id} heading={data.heading}>
+  {projects.map((project) => (
+    <article>
+      <img
+        src={project.image.src}
+        width={project.image.width}
+        height={project.image.height}
+        alt={project.bannerAlt}
+        loading="lazy"
+        decoding="async"
+      />
+      <h3>{project.title}</h3>
+      <p class="lead tagline">{project.tagline}</p>
+      <StatList items={project.stats} class="project-stats" />
+      <ul>
+        {project.highlights.map((highlight) => (
+          <Entry><RichText segments={highlight} /></Entry>
+        ))}
+      </ul>
+      <ButtonRow links={project.links} />
+    </article>
+  ))}
+</Section>
+
+<style>
+  article + article {
+    margin-top: 64px;
+  }
+
+  img {
+    width: 100%;
+  }
+
+  h3 {
+    margin-top: 28px;
+    font: 700 clamp(2.25rem, 5vw, 3.75rem)/1 var(--serif);
+    letter-spacing: -0.035em;
+  }
+
+  .tagline {
+    margin-top: 14px;
+    font-style: italic;
+  }
+
+  article :global(.project-stats) {
+    margin-top: 28px;
+    border-bottom: 0;
+  }
+
+  article :global(.button-row) {
+    margin-top: 28px;
+  }
+</style>

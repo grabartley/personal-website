@@ -1,0 +1,35 @@
+---
+import site from '../data/site.json';
+import { DARK, LIGHT } from '../lib/theme.js';
+
+const { labels } = site;
+const options = [
+  { theme: DARK, label: labels.themeDark },
+  { theme: LIGHT, label: labels.themeLight },
+];
+---
+
+<button class="control label theme-toggle" type="button">
+  {options.map(({ theme, label }) => (
+    <span data-switch-to={theme}>{label}<span class="visually-hidden">{labels.themeSuffix}</span></span>
+  ))}
+</button>
+
+<style>
+  :global([data-theme='dark']) [data-switch-to='dark'],
+  :global([data-theme='light']) [data-switch-to='light'] {
+    display: none;
+  }
+
+  @media (scripting: none) {
+    .theme-toggle {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  import { initThemeToggle } from '../scripts/theme.js';
+
+  initThemeToggle(document.documentElement, document.querySelector('.theme-toggle'));
+</script>

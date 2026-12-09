@@ -1,0 +1,12 @@
+---
+import Section from './Section.astro';
+import Entry from './Entry.astro';
+import experience from '../data/experience.json';
+import { profile } from '../lib/profile.js';
+---
+
+<Section id={experience.id} heading={experience.heading}>
+  <ol>
+    {profile.timeline.map((item) => <Entry {...item} />)}
+  </ol>
+</Section>

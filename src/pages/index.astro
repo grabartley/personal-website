@@ -1,0 +1,47 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import About from '../components/About.astro';
+import Press from '../components/Press.astro';
+import Experience from '../components/Experience.astro';
+import Honours from '../components/Honours.astro';
+import Projects from '../components/Projects.astro';
+import Numbers from '../components/Numbers.astro';
+import Contact from '../components/Contact.astro';
+import site from '../data/site.json';
+import about from '../data/about.json';
+import press from '../data/press.json';
+import experience from '../data/experience.json';
+import honours from '../data/honours.json';
+import projects from '../data/projects.json';
+import numbers from '../data/numbers.json';
+import contact from '../data/contact.json';
+import { profile } from '../lib/profile.js';
+import { buildPersonSchema } from '../lib/seo.js';
+import { toNavLinks } from '../lib/sections.js';
+
+const sections = [
+  { data: about, Component: About },
+  { data: press, Component: Press },
+  { data: experience, Component: Experience },
+  { data: honours, Component: Honours },
+  { data: projects, Component: Projects },
+  { data: numbers, Component: Numbers },
+  { data: contact, Component: Contact },
+];
+const navLinks = toNavLinks(sections.map(({ data }) => data));
+const personSchema = buildPersonSchema(site, profile.currentRole, contact.links);
+---
+
+<Base description={profile.metaDescription} homeHref="#top" links={navLinks}>
+  <script slot="head" type="application/ld+json" is:inline set:html={JSON.stringify(personSchema)} />
+  <Hero />
+  {sections.map(({ Component }) => <Component />)}
+</Base>
+
+<script>
+  import { liveStatsUrl } from '../data/site.json';
+  import { refreshStats } from '../scripts/live-stats.js';
+
+  refreshStats(document, liveStatsUrl);
+</script>
