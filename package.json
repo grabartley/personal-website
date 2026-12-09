@@ -6,6 +6,7 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "prepare": "git config core.hooksPath .github/hooks",
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",

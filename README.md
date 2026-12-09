@@ -48,10 +48,10 @@ The numbers on the page are built in from `src/data/live-stats.json`. When the p
 
 ## Git Hooks
 
-The pre-commit hook in `.github/hooks/` runs on every commit once it is copied or linked into `.git/hooks/`. It lints, runs the tests, builds the site and stages the rebuilt `docs/` folder.
+`npm install` points Git at the hooks in `.github/hooks/`. The pre-commit hook then runs on every commit. It lints, runs the tests, builds the site and stages the rebuilt `docs/` folder, so the commit always carries the built site.
 
 To bypass the hook temporarily, use `git commit --no-verify`.
 
 ## Deployment
 
-The site is hosted on [GitHub Pages](https://pages.github.com) from the `docs/` folder on `master`. To deploy, commit the rebuilt `docs/` folder with your change and merge into `master`.
+The site is hosted on [GitHub Pages](https://pages.github.com) from the `docs/` folder on `master`. To deploy, commit your change and merge it into `master`. The pre-commit hook rebuilds `docs/` for you.
