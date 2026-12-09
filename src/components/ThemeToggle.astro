@@ -1,0 +1,18 @@
+<button class="control label theme-toggle" type="button">
+  <span data-switch-to="dark">Dark<span class="visually-hidden"> mode</span></span>
+  <span data-switch-to="light">Light<span class="visually-hidden"> mode</span></span>
+</button>
+
+<style>
+  :global(:root:not([data-theme])) .theme-toggle,
+  :global([data-theme='dark']) [data-switch-to='dark'],
+  :global([data-theme='light']) [data-switch-to='light'] {
+    display: none;
+  }
+</style>
+
+<script>
+  import { initThemeToggle } from '../scripts/theme.js';
+
+  initThemeToggle(document.documentElement, localStorage, document.querySelector('.theme-toggle'));
+</script>

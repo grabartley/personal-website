@@ -1,0 +1,16 @@
+---
+import Section from './Section.astro';
+import ButtonRow from './ButtonRow.astro';
+import contact from '../data/contact.json';
+---
+
+<Section id={contact.id} heading={contact.heading}>
+  <p class="lead">{contact.message}</p>
+  <ButtonRow links={contact.links} />
+</Section>
+
+<style>
+  p + :global(.button-row) {
+    margin-top: 28px;
+  }
+</style>

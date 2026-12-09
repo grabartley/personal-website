@@ -1,0 +1,15 @@
+{
+  "id": "about",
+  "navLabel": "About",
+  "heading": "About Me",
+  "education": [
+    "I hold a First Class Honours ",
+    { "text": "M.Sc. in Computing", "href": "https://www.dcu.ie/courses/postgraduate/school-computing/msc-computing-major-options" },
+    " from ",
+    { "text": "Dublin City University", "href": "https://dcu.ie/" },
+    " (2022-2024). My thesis on ",
+    { "text": "The Impact of Verification Feedback on Code Correctness in LLM-Generated Dafny Programs", "emphasis": true },
+    " achieved the highest grade across all M.Sc. majors and was subsequently recognised by PwC's Best Practicum award."
+  ],
+  "approach": "I bring a pragmatic, delivery-focused mindset to solving complex, high-impact problems. I'm particularly interested in how recent advances in AI models can enhance software solutions when used safely and correctly."
+}

@@ -1,0 +1,24 @@
+---
+import Section from './Section.astro';
+import Entry from './Entry.astro';
+import honours from '../data/honours.json';
+---
+
+<Section id={honours.id} heading={honours.heading}>
+  <ul>
+    {honours.awards.map(({ date, ...award }) => <Entry label={date} {...award} />)}
+  </ul>
+</Section>
+
+<style>
+  ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    column-gap: 40px;
+    border-bottom: var(--hairline);
+  }
+
+  ul :global(.entry:last-child) {
+    border-bottom: 0;
+  }
+</style>

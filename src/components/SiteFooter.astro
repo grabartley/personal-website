@@ -1,0 +1,26 @@
+---
+import site from '../data/site.json';
+import { linkAttributes } from '../lib/links.js';
+---
+
+<footer class="footer label">
+  <p>{site.name} <span data-current-year>{new Date().getFullYear()}</span></p>
+  <p>{site.host.prefix}<a {...linkAttributes(site.host.href)}>{site.host.label}</a></p>
+</footer>
+
+<style>
+  .footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px 24px;
+    border-top: var(--hairline);
+    padding: 20px 0 40px;
+  }
+</style>
+
+<script>
+  import { applyCurrentYear } from '../scripts/year.js';
+
+  applyCurrentYear(document);
+</script>

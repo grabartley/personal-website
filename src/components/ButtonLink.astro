@@ -1,0 +1,7 @@
+---
+import { isExternal, linkAttributes } from '../lib/links.js';
+
+const { href, label } = Astro.props;
+---
+
+<a class="button" {...linkAttributes(href)}>{label}{isExternal(href) && <span aria-hidden="true"> →</span>}</a>

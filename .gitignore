@@ -14,3 +14,4 @@ yarn-error.log*
 *.sln
 .claude/worktrees/
 .claude/tmp/
+.astro/

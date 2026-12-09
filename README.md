@@ -1,13 +1,22 @@
 # personal-website
 
-My own personal website - a single-page application showcasing my experience, projects, and achievements.
+My personal website. One page with my experience, projects and awards, plus a 404 page.
 
 ## Tech Stack
 
-- **Vue 3** - Progressive JavaScript framework
-- **Vue Router 4** - Official router for Vue.js
-- **Vite** - Next-generation frontend build tool
-- **ESLint** - Code quality and style enforcement
+- **Astro** builds the site to static HTML. Only the theme button, the phone menu and the live stats use JavaScript in the browser.
+- **Vitest** with happy-dom runs the unit tests.
+- **ESLint** checks the code, including accessibility rules for the Astro components.
+- **Fraunces** and **Inter** are served from the site itself through Fontsource.
+
+## Project Layout
+
+- `src/data/` holds all the content as JSON. Edit these files to change the text, links, roles, awards or projects.
+- `src/lib/` holds the logic that turns that data into what the pages show.
+- `src/scripts/` holds the small browser scripts.
+- `src/components/`, `src/layouts/` and `src/pages/` hold the Astro templates and their styles.
+- `src/styles/global.css` holds the colours, fonts and shared styles.
+- `docs/` is the built site that GitHub Pages serves.
 
 ## Dev Setup
 
@@ -21,6 +30,9 @@ npm run dev
 # lint and fix files
 npm run lint
 
+# run the unit tests
+npm test
+
 # build for production
 npm run build
 
@@ -28,19 +40,18 @@ npm run build
 npm run preview
 ```
 
+Node 22.23.4 or newer is needed.
+
+## Live Stats
+
+The numbers on the page are built in from `src/data/live-stats.json`. When the page loads it fetches the newest numbers from the `live-stats` branch, which the `live-stats` workflow updates every hour, and swaps them in.
+
 ## Git Hooks
 
-This project uses Git hooks (configured in `.github/hooks/`) to maintain code quality:
-
-1. **Pre-commit hook** automatically runs on every commit:
-   - Runs ESLint to check and fix code quality
-   - Builds the project to ensure it compiles successfully
-   - Stages any changes from linting fixes
+The pre-commit hook in `.github/hooks/` runs on every commit once it is copied or linked into `.git/hooks/`. It lints, runs the tests, builds the site and stages the rebuilt `docs/` folder.
 
 To bypass the hook temporarily, use `git commit --no-verify`.
 
 ## Deployment
 
-The website is built as a single-page application and hosted using [GitHub Pages](https://pages.github.com).
-
-To deploy changes, simply commit them and push/merge into `master` - the build happens automatically via the pre-commit hook.
+The site is hosted on [GitHub Pages](https://pages.github.com) from the `docs/` folder on `master`. To deploy, commit the rebuilt `docs/` folder with your change and merge into `master`.
