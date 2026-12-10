@@ -180,7 +180,6 @@ h2 {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
   border-top: var(--hairline);
-  border-bottom: var(--hairline);
 }
 
 .stats > div {
