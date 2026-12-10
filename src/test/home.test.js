@@ -37,7 +37,7 @@ describe('home page', () => {
       expect(list.nextElementSibling.className).toContain('live-note');
     }
     expect(html.querySelectorAll('.live-note')).toHaveLength(lists.length);
-    expect(html.querySelector('#projects .live-note').textContent.trim()).toBe('Live');
+    expect(new Set([...html.querySelectorAll('.live-note')].map((note) => note.textContent.trim()))).toEqual(new Set(['Live']));
   });
 
   it('sets the about text in the intro style and one body style', async () => {

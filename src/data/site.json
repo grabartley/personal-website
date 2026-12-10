@@ -26,6 +26,7 @@
     "themeDark": "Dark",
     "themeLight": "Light",
     "themeSuffix": " mode",
-    "newTab": " (opens in a new tab)"
+    "newTab": " (opens in a new tab)",
+    "live": "Live"
   }
 }

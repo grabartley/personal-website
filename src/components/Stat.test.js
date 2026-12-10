@@ -8,14 +8,6 @@ describe('Stat', () => {
     const html = await render(Stat, { props: { path: 'github.yearsOnGitHub' } });
     const stat = html.querySelector('span');
     expect(stat.dataset.stat).toBe('github.yearsOnGitHub');
-    expect(stat.hasAttribute('data-stat-format')).toBe(false);
     expect(stat.textContent).toBe(String(fallbackStats.github.yearsOnGitHub));
-  });
-
-  it('carries the format for dates', async () => {
-    const html = await render(Stat, { props: { path: 'generatedAt', format: 'date' } });
-    const stat = html.querySelector('span');
-    expect(stat.dataset.statFormat).toBe('date');
-    expect(stat.textContent).toMatch(/^\w+ \d+, \d{4}$/);
   });
 });

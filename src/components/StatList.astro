@@ -12,7 +12,7 @@ const available = withAvailableStats(fallbackStats, items);
     {available.map((item) => (
       <div>
         <dt>{item.label}</dt>
-        <dd><Stat path={item.stat} format={item.format} /></dd>
+        <dd><Stat path={item.stat} /></dd>
       </div>
     ))}
   </dl>

@@ -1,6 +1,5 @@
 ---
 import Section from './Section.astro';
-import RichText from './RichText.astro';
 import StatList from './StatList.astro';
 import LiveNote from './LiveNote.astro';
 import numbers from '../data/numbers.json';
@@ -8,7 +7,7 @@ import numbers from '../data/numbers.json';
 
 <Section id={numbers.id} heading={numbers.heading}>
   <StatList items={numbers.stats} class="numbers-stats">
-    <LiveNote><RichText segments={numbers.caption} /></LiveNote>
+    <LiveNote />
   </StatList>
 </Section>
 

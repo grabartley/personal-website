@@ -6,7 +6,6 @@ import site from '../data/site.json';
 import { readStat, statText, withAvailableStats } from './stats.js';
 
 const stats = {
-  generatedAt: '2026-10-06T23:59:00.000Z',
   plugin: { installs: 14103, version: 'v1.0.0', missing: null, zero: 0 },
 };
 
@@ -41,10 +40,6 @@ describe('statText', () => {
     expect(statText(stats, 'plugin.version')).toBe('v1.0.0');
   });
 
-  it('formats dates in UTC', () => {
-    expect(statText(stats, 'generatedAt', 'date')).toBe('October 6, 2026');
-  });
-
   it('returns null for a missing value', () => {
     expect(statText(stats, 'plugin.missing')).toBeNull();
   });
@@ -65,15 +60,14 @@ describe('site data', () => {
   const statSegments = (segments) => segments.filter((segment) => segment.stat);
   const referenced = [
     ...numbers.stats,
-    ...statSegments(numbers.caption),
     ...projects.projects.flatMap((project) => [
       ...project.stats,
       ...project.highlights.flatMap(statSegments),
     ]),
   ];
 
-  it.each(referenced)('has a fallback value for $stat', ({ stat, format }) => {
-    expect(statText(fallbackStats, stat, format)).toEqual(expect.any(String));
+  it.each(referenced)('has a fallback value for $stat', ({ stat }) => {
+    expect(statText(fallbackStats, stat)).toEqual(expect.any(String));
   });
 
   it('reads live stats over https', () => {

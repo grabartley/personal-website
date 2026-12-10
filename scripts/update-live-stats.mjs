@@ -98,7 +98,6 @@ const characterProfiles = Object.keys(profiles.byId).filter(key => key !== '_com
 const totalModDownloads = modrinthProjects.reduce((sum, project) => sum + project.downloads, 0);
 
 const stats = {
-  generatedAt: new Date().toISOString(),
   voicedDialogue: {
     activeInstalls,
     latestVersion: vdLatestRelease,
