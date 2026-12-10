@@ -2,7 +2,7 @@ import { statText } from '../lib/stats.js';
 
 export function applyStats(root, stats) {
   for (const element of root.querySelectorAll('[data-stat]')) {
-    const text = statText(stats, element.dataset.stat, element.dataset.statFormat);
+    const text = statText(stats, element.dataset.stat);
     if (text !== null) element.textContent = text;
   }
 }

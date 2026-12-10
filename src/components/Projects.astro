@@ -28,7 +28,7 @@ const projects = data.projects.map((project) => ({
       <h3>{project.title}</h3>
       <p class="lead tagline">{project.tagline}</p>
       <StatList items={project.stats} class="project-stats">
-        <LiveNote>{data.liveLabel}</LiveNote>
+        <LiveNote />
       </StatList>
       <ul>
         {project.highlights.map((highlight) => (
