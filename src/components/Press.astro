@@ -8,7 +8,7 @@ import press from '../data/press.json';
   <figure>
     <blockquote>{press.quote}</blockquote>
     <figcaption>
-      <cite>{press.article}</cite>
+      <cite class="attribution">{press.article}</cite>
       <p class="label">{press.byline}</p>
     </figcaption>
   </figure>
@@ -24,7 +24,6 @@ import press from '../data/press.json';
   cite {
     display: block;
     margin-top: 28px;
-    font: italic 400 1.1875rem/1.6 var(--serif);
   }
 
   .label {
