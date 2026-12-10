@@ -108,6 +108,10 @@ h2 {
   font: 400 clamp(1.375rem, 2.6vw, 2rem)/1.25 var(--serif);
 }
 
+.attribution {
+  font: italic 400 1.125rem/1.3 var(--serif);
+}
+
 .prose {
   max-width: 62ch;
 }
@@ -137,10 +141,6 @@ h2 {
   font: 700 1.5rem/1.2 var(--serif);
   letter-spacing: -0.01em;
   margin-top: 6px;
-}
-
-.entry .organization {
-  font: italic 400 1.125rem/1.3 var(--serif);
 }
 
 .entry .description {
