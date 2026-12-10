@@ -8,7 +8,7 @@ import { profile } from '../lib/profile.js';
 <div class="hero">
   <div>
     <h1>{site.name.split(' ').map((word) => <span>{word} </span>)}</h1>
-    <p class="role">{profile.headline}</p>
+    <p class="role subhead">{profile.headline}</p>
     <p class="degrees label">{site.degrees}</p>
   </div>
   <div class="portrait">
@@ -44,7 +44,6 @@ import { profile } from '../lib/profile.js';
   }
 
   .role {
-    font: 400 clamp(1.375rem, 2.6vw, 2rem)/1.25 var(--serif);
     margin-top: 28px;
   }
 

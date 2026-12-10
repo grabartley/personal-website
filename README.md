@@ -51,7 +51,7 @@ The numbers on the page are built in from `src/data/live-stats.json`. When the p
 
 `npm install` points Git at the hooks in `.github/hooks/`. The pre-commit hook then runs on every commit. It lints, runs the tests and builds the site from the staged files only, then stages the rebuilt `docs/` folder. The commit always carries the built site, and edits you have not staged stay out of it.
 
-To bypass the hook temporarily, use `git commit --no-verify`. A GitHub Actions check runs the same steps on every pull request and on `master`, and fails if `docs/` does not match the build.
+To bypass the hook temporarily, use `git commit --no-verify`. Both the hook and a GitHub Actions check run `npm run check`. The Actions check runs on every pull request and on `master`, and fails if `docs/` does not match the build.
 
 ## Deployment
 

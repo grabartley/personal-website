@@ -8,7 +8,7 @@ trap 'rm -rf "$staged"' EXIT
 
 git checkout-index --all --prefix="$staged/"
 ln -s "$root/node_modules" "$staged/node_modules"
-(cd "$staged" && npx eslint . && npm test && npm run build)
+(cd "$staged" && npm run check)
 
 rm -rf "$root/docs"
 cp -R "$staged/docs" "$root/docs"

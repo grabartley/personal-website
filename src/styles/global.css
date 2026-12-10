@@ -104,6 +104,10 @@ h2 {
   letter-spacing: -0.01em;
 }
 
+.subhead {
+  font: 400 clamp(1.375rem, 2.6vw, 2rem)/1.25 var(--serif);
+}
+
 .prose {
   max-width: 62ch;
 }
