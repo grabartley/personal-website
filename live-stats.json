@@ -1,0 +1,17 @@
+{
+  "voicedDialogue": {
+    "activeInstalls": 197,
+    "latestVersion": "v1.3.0",
+    "npcsVoiced": 14204,
+    "characterProfiles": 6551
+  },
+  "modrinth": {
+    "totalDownloads": 1367,
+    "projectCount": 2
+  },
+  "github": {
+    "yearsOnGitHub": 10,
+    "contributionsLastYear": 4473,
+    "mergedPrsAllProjects": 630
+  }
+}
