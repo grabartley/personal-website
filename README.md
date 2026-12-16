@@ -45,7 +45,7 @@ Node 22.23.4 or newer is needed.
 
 ## Live Stats
 
-The numbers on the page are built in from `src/data/live-stats.json`. When the page loads it fetches the newest numbers from the `live-stats` branch, which the `live-stats` workflow updates every hour, and swaps them in.
+The numbers on the page are built in from `src/data/live-stats.json`. When the page loads it fetches the newest numbers from the `live-stats` branch, and swaps them in. The `live-stats` workflow updates that branch. It is scheduled every 15 minutes, but GitHub skips many scheduled runs, so the numbers can be several hours old. To update them right away, run `gh workflow run live-stats`.
 
 ## Git Hooks
 

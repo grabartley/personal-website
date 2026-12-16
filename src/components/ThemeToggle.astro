@@ -29,7 +29,8 @@ const options = [
 </style>
 
 <script>
-  import { initThemeToggle } from '../scripts/theme.js';
+  import { followSystemTheme, initThemeToggle } from '../scripts/theme.js';
 
   initThemeToggle(document, document.querySelector('.theme-toggle'));
+  followSystemTheme(document, matchMedia('(prefers-color-scheme: dark)'));
 </script>

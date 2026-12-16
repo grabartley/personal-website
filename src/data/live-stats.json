@@ -1,17 +1,17 @@
 {
   "voicedDialogue": {
-    "activeInstalls": 206,
-    "latestVersion": "v1.0.0",
-    "npcsVoiced": 14103,
-    "characterProfiles": 6451
+    "activeInstalls": 176,
+    "latestVersion": "v1.3.0",
+    "npcsVoiced": 14204,
+    "characterProfiles": 6551
   },
   "modrinth": {
-    "totalDownloads": 667,
+    "totalDownloads": 1402,
     "projectCount": 2
   },
   "github": {
     "yearsOnGitHub": 10,
-    "contributionsLastYear": 2378,
-    "mergedPrsAllProjects": 460
+    "contributionsLastYear": 4473,
+    "mergedPrsAllProjects": 630
   }
 }

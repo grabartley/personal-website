@@ -30,6 +30,12 @@ describe('applyInitialTheme', () => {
     expect(localStorage.getItem(THEME_KEY)).toBeNull();
   });
 
+  it('ignores the theme the old site saved on every visit', () => {
+    localStorage.setItem('theme', 'light');
+    apply(true);
+    expect(root.dataset.theme).toBe('dark');
+  });
+
   it('ignores a saved value that is not a theme', () => {
     localStorage.setItem(THEME_KEY, 'sepia');
     apply(true);
