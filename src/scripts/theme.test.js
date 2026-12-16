@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { THEME_KEY } from '../lib/theme.js';
-import { initThemeToggle, nextTheme, saveTheme, syncThemeColor } from './theme.js';
+import { followSystemTheme, initThemeToggle, nextTheme, saveTheme, syncThemeColor } from './theme.js';
 
 const root = document.documentElement;
 const blockStorage = () => vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
@@ -50,6 +50,27 @@ describe('syncThemeColor', () => {
     root.dataset.theme = 'dark';
     syncThemeColor(document);
     expect(themeColors()).toEqual(['rgb(4, 5, 6)', 'rgb(4, 5, 6)']);
+  });
+});
+
+describe('followSystemTheme', () => {
+  const changeSystemTheme = (matches) => {
+    const systemDark = new EventTarget();
+    followSystemTheme(document, systemDark);
+    systemDark.dispatchEvent(Object.assign(new Event('change'), { matches }));
+  };
+
+  it('follows the system while nothing is saved, without saving anything', () => {
+    changeSystemTheme(true);
+    expect(root.dataset.theme).toBe('dark');
+    expect(themeColors()).toEqual(['rgb(4, 5, 6)', 'rgb(4, 5, 6)']);
+    expect(localStorage.getItem(THEME_KEY)).toBeNull();
+  });
+
+  it('keeps the saved choice when the system changes', () => {
+    saveTheme('light');
+    changeSystemTheme(true);
+    expect(root.dataset.theme).toBe('light');
   });
 });
 

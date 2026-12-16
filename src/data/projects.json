@@ -15,9 +15,9 @@
       ],
       "highlights": [
         [
-          "A voice for every NPC, matched to its race, gender, age and accent, with hand-written profiles for ",
+          "A voice for every NPC, picked to fit its race, gender, age and accent. ",
           { "stat": "voicedDialogue.characterProfiles" },
-          " named characters."
+          " named characters have their own voice profile."
         ],
         ["Accents that fit the lore for 18 races and 14 regions, and emotion read from the speaker's chat-head."],
         ["An NPC Voices side panel to change any NPC's accent, style or pace, with import and export to share your setup."],
