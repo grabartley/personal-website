@@ -2,15 +2,15 @@ name: live-stats
 
 on:
   schedule:
-    - cron: '7,22,37,52 * * * *'
+    - cron: '17 * * * *'
   workflow_dispatch:
-
-permissions:
-  contents: write
 
 jobs:
   update:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v7
 
@@ -33,3 +33,20 @@ jobs:
           git add live-stats.json
           git commit -m "update live stats"
           git push --force origin live-stats
+
+  start-next-run:
+    needs: update
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    environment:
+      name: live-stats
+      deployment: false
+    concurrency:
+      group: live-stats-next-run
+      cancel-in-progress: true
+    steps:
+      - run: gh workflow run live-stats --repo ${{ github.repository }}
+        env:
+          GH_TOKEN: ${{ github.token }}
