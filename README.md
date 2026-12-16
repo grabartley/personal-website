@@ -47,7 +47,7 @@ Node 22.23.4 or newer is needed.
 
 The numbers on the page are built in from `src/data/live-stats.json`. When the page loads it fetches the newest numbers from the `live-stats` branch and swaps them in. The `live-stats` workflow updates that branch. Each run updates the numbers, waits 15 minutes and starts the next run. The wait is a timer on the `live-stats` environment in the repo settings.
 
-GitHub skips many scheduled runs, so the schedule is only a backup that restarts the chain if it stops. To update the numbers right away, run `gh workflow run live-stats`. To stop the updates, run `gh workflow disable live-stats`.
+GitHub skips many scheduled runs, so the schedule is only a backup that restarts the chain if it stops. To update the numbers right away, run `gh workflow run live-stats`. To stop the updates, run `gh workflow disable live-stats`. To start them again, run `gh workflow enable live-stats` and then `gh workflow run live-stats`.
 
 ## Git Hooks
 
