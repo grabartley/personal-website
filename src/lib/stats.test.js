@@ -3,11 +3,31 @@ import fallbackStats from '../data/live-stats.json';
 import numbers from '../data/numbers.json';
 import projects from '../data/projects.json';
 import site from '../data/site.json';
-import { readStat, statText, withAvailableStats } from './stats.js';
+import { formatNumber, parseNumber, readStat, statText, withAvailableStats } from './stats.js';
 
 const stats = {
   plugin: { installs: 14103, version: 'v1.0.0', missing: null, zero: 0 },
 };
+
+describe('formatNumber', () => {
+  it('groups thousands', () => {
+    expect(formatNumber(14103)).toBe('14,103');
+  });
+
+  it('rounds to a whole number', () => {
+    expect(formatNumber(1499.6)).toBe('1,500');
+  });
+});
+
+describe('parseNumber', () => {
+  it('reads a formatted number back', () => {
+    expect(parseNumber(formatNumber(1234567))).toBe(1234567);
+  });
+
+  it('gives NaN for text that is not a number', () => {
+    expect(parseNumber('v1.0.0')).toBeNaN();
+  });
+});
 
 describe('readStat', () => {
   it('reads a nested value by dotted path', () => {

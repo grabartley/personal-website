@@ -46,7 +46,7 @@ Node 22.23.4 or newer is needed.
 
 ## Live Stats
 
-The numbers on the page are built in from `src/data/live-stats.json`. When the page loads it fetches the newest numbers from the `live-stats` branch and swaps them in. The `live-stats` workflow updates that branch by running `scripts/update-live-stats.mjs`. The script stops without publishing if a source is missing or looks wrong. Each run updates the numbers, waits 15 minutes and starts the next run. The wait is a timer on the `live-stats` environment in the repo settings.
+The numbers on the page are built in from `src/data/live-stats.json`. When the page loads it fetches the newest numbers from the `live-stats` branch and swaps them in. While the tab is open and visible it fetches them again every 5 minutes, and again when you come back to the tab. Numbers that change count up or down to the new value, or change at once if the browser asks for reduced motion. `src/scripts/live-stats.js` does this for every stat on the page. The `live-stats` workflow updates that branch by running `scripts/update-live-stats.mjs`. The script stops without publishing if a source is missing or looks wrong. Each run updates the numbers, waits 15 minutes and starts the next run. The wait is a timer on the `live-stats` environment in the repo settings.
 
 GitHub skips many scheduled runs, so the schedule is only a backup that restarts the chain if it stops. To update the numbers right away, run `gh workflow run live-stats`. To stop the updates, run `gh workflow disable live-stats`. To start them again, run `gh workflow enable live-stats` and then `gh workflow run live-stats`.
 

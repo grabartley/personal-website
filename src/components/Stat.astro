@@ -6,3 +6,9 @@ const { path } = Astro.props;
 ---
 
 <span data-stat={path}>{statText(fallbackStats, path)}</span>
+
+<style>
+  span {
+    font-variant-numeric: tabular-nums;
+  }
+</style>

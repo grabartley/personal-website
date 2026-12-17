@@ -1,3 +1,9 @@
+const numberFormat = new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 });
+
+export const formatNumber = (value) => numberFormat.format(value);
+
+export const parseNumber = (text) => Number(text.replaceAll(',', ''));
+
 export function readStat(stats, path) {
   return path.split('.').reduce((node, key) => node?.[key], stats) ?? null;
 }
@@ -5,7 +11,7 @@ export function readStat(stats, path) {
 export function statText(stats, path) {
   const value = readStat(stats, path);
   if (value === null) return null;
-  return typeof value === 'number' ? value.toLocaleString('en-US') : String(value);
+  return typeof value === 'number' ? formatNumber(value) : String(value);
 }
 
 export function withAvailableStats(stats, items) {
