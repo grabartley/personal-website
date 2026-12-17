@@ -44,7 +44,7 @@
     },
     {
       "title": "Dogs Unleashed",
-      "tagline": "A Minecraft mod that adds real dog breeds to find, tame, train and raise, for players who want their dog to do more than follow them around.",
+      "tagline": "A Minecraft mod that adds new dog breeds to find, tame, train and raise, for players who want their dog to do more than follow them around.",
       "credit": [
         "All artwork, modelling and animation by ",
         { "text": "Vitória Vedana", "href": "https://github.com/vitoriavedanaa" },
@@ -81,7 +81,7 @@
           "imageAlt": "Dogs dressed as a mooshroom, a bee, an ender dragon, a spider, an axolotl and a skeleton"
         },
         {
-          "text": ["Dire wolves live in packs in the coldest biomes, and only a pup can be tamed. Over time it grows big enough to ride, and after enough fights won beside you it can become an alpha."],
+          "text": ["Dire wolves live in packs in the coldest biomes, and only a pup can be tamed. Over time it grows big enough to ride, and after enough fights won beside you, an enchanted golden apple turns it into an alpha."],
           "image": "dogs-unleashed-dire-wolf.webp",
           "imageAlt": "The five stages of a dire wolf in a row, from a small pup to a yearling, an adult, a prime and a towering alpha"
         },
