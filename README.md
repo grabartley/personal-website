@@ -12,6 +12,7 @@ My personal website. One page with my experience, projects and awards, plus a 40
 ## Project Layout
 
 - `src/data/` holds all the content as JSON. Edit these files to change the text, links, roles, awards or projects.
+- `src/assets/projects/` holds the project images. `src/data/projects.json` refers to them by file name.
 - `src/lib/` holds the logic that turns that data into what the pages show.
 - `src/scripts/` holds the small browser scripts.
 - `src/components/`, `src/layouts/` and `src/pages/` hold the Astro templates and their styles.
@@ -45,7 +46,7 @@ Node 22.23.4 or newer is needed.
 
 ## Live Stats
 
-The numbers on the page are built in from `src/data/live-stats.json`. When the page loads it fetches the newest numbers from the `live-stats` branch and swaps them in. The `live-stats` workflow updates that branch. Each run updates the numbers, waits 15 minutes and starts the next run. The wait is a timer on the `live-stats` environment in the repo settings.
+The numbers on the page are built in from `src/data/live-stats.json`. When the page loads it fetches the newest numbers from the `live-stats` branch and swaps them in. The `live-stats` workflow updates that branch by running `scripts/update-live-stats.mjs`. The script stops without publishing if a source is missing or looks wrong. Each run updates the numbers, waits 15 minutes and starts the next run. The wait is a timer on the `live-stats` environment in the repo settings.
 
 GitHub skips many scheduled runs, so the schedule is only a backup that restarts the chain if it stops. To update the numbers right away, run `gh workflow run live-stats`. To stop the updates, run `gh workflow disable live-stats`. To start them again, run `gh workflow enable live-stats` and then `gh workflow run live-stats`.
 

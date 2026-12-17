@@ -9,4 +9,5 @@ const { label, title, organization, description } = Astro.props;
   {(description || Astro.slots.has('default')) && (
     <p class="description"><slot>{description}</slot></p>
   )}
+  <slot name="media" />
 </li>

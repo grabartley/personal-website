@@ -1,0 +1,24 @@
+---
+const { file, alt } = Astro.props;
+
+const images = import.meta.glob('../assets/projects/*', { eager: true, import: 'default' });
+const image = images[`../assets/projects/${file}`];
+if (!image) {
+  throw new Error(`No project image called ${file}`);
+}
+---
+
+<img
+  src={image.src}
+  width={image.width}
+  height={image.height}
+  alt={alt}
+  loading="lazy"
+  decoding="async"
+/>
+
+<style>
+  img {
+    width: 100%;
+  }
+</style>
