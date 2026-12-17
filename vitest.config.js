@@ -14,7 +14,7 @@ export default getViteConfig({
       {
         extends: true,
         test: {
-          name: 'components',
+          name: 'node',
           environment: 'node',
           include: ['src/{components,test}/**/*.test.js', 'scripts/**/*.test.mjs'],
         },

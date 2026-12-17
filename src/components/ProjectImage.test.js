@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import ProjectImage from './ProjectImage.astro';
+import banner from '../assets/projects/dogs-unleashed-banner.webp';
 import { render } from '../test/render.js';
 
 describe('ProjectImage', () => {
@@ -9,8 +10,8 @@ describe('ProjectImage', () => {
     });
     const image = html.querySelector('img');
     expect(image.getAttribute('src')).toContain('dogs-unleashed-banner');
-    expect(image.getAttribute('width')).toBe('2172');
-    expect(image.getAttribute('height')).toBe('724');
+    expect(image.getAttribute('width')).toBe(String(banner.width));
+    expect(image.getAttribute('height')).toBe(String(banner.height));
     expect(image.getAttribute('alt')).toBe('Six dogs');
     expect(image.getAttribute('loading')).toBe('lazy');
   });

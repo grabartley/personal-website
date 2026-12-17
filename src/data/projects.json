@@ -44,7 +44,7 @@
     },
     {
       "title": "Dogs Unleashed",
-      "tagline": "A Minecraft mod for anyone who has grown attached to their dog. It adds real breeds to find, train, play with and raise, and they behave like dogs, not just another mob.",
+      "tagline": "A Minecraft mod that adds real dog breeds to find, tame, train and raise, for players who want their dog to do more than follow them around.",
       "credit": [
         "All artwork, modelling and animation by ",
         { "text": "Vitória Vedana", "href": "https://github.com/vitoriavedanaa" },
@@ -54,43 +54,45 @@
       "bannerAlt": "The Dogs Unleashed logo between a dire wolf, a dachshund and a beagle on one side and a husky, a shiba inu and a golden retriever on the other",
       "stats": [
         { "stat": "dogsUnleashed.downloads", "label": "Modrinth downloads" },
-        { "stat": "dogsUnleashed.breeds", "label": "dog breeds" },
+        { "stat": "dogsUnleashed.coats", "label": "painted coats" },
         { "stat": "dogsUnleashed.latestVersion", "label": "latest release" }
       ],
       "highlights": [
         {
           "text": [
+            "Each of the ",
             { "stat": "dogsUnleashed.breeds" },
-            " breeds, each with its own model, animations, size and home in the wild. Between them they have ",
-            { "stat": "dogsUnleashed.coats" },
-            " painted coats, some much rarer than others."
+            " breeds has its own model, animations, size and home in the wild. Some coats are much rarer than others."
           ],
           "image": "dogs-unleashed-coats.webp",
           "imageAlt": "Portraits of every coat in the mod: beagles, a golden retriever, shiba inus, huskies, dire wolves and dachshunds"
         },
         {
-          "text": ["Dogs that behave like dogs. They beg, roll over, play dead and curl up in their own bed at night, and huskies howl at the full moon. Reward a trick with a treat a few times and your dog learns it for good."],
+          "text": ["Your dog can beg, roll over and play dead, and it learns a trick for good once you have rewarded it a few times. It also plays fetch and sleeps in its own bed at night. Huskies and dire wolves howl at the full moon."],
           "image": "dogs-unleashed-tricks.webp",
           "imageAlt": "A husky howling, a beagle asleep in its bed, a dachshund begging, a golden retriever bowing to play beside a tennis ball and a shiba inu rolling over"
         },
         {
-          "text": ["A command wheel for everyday orders, and a whistle that sends your dog to whatever you are looking at. Give it a scent and it can lead you to ore, buried treasure or a mob."]
+          "text": ["A command wheel for everyday orders, and a whistle that calls your dog from anywhere or sends it to whatever you are looking at. Give it a scent and it can lead you to ore, buried treasure or a mob."]
         },
         {
-          "text": ["Armour, pendants and saddlebags for the trips that need them, and seventeen mob costumes for the ones that don't. Every costume fits every breed."],
+          "text": ["Armour, saddlebags, and pendants that keep mobs away, protect your dog or heal you. There are also seventeen mob costumes, and every costume fits every breed."],
           "image": "dogs-unleashed-costumes.webp",
           "imageAlt": "Dogs dressed as a mooshroom, a bee, an ender dragon, a spider, an axolotl and a skeleton"
         },
         {
-          "text": ["The dire wolf is the rare one. It can only be won over as a pup, by earning its trust while its pack looks on. It then grows through five stages into a mount you can ride."],
+          "text": ["Dire wolves live in packs in the coldest biomes, and only a pup can be tamed. Over time it grows big enough to ride, and after enough fights won beside you it can become an alpha."],
           "image": "dogs-unleashed-dire-wolf.webp",
           "imageAlt": "The five stages of a dire wolf in a row, from a small pup to a yearling, an adult, a prime and a towering alpha"
+        },
+        {
+          "text": ["A sled that up to six huskies or dire wolves can pull across the snow, with you on board."]
         },
         {
           "text": ["Puppies inherit their coat and personality from both parents. A rare coat can stay hidden for generations before it shows, and a puppy of two breeds looks like a mix of both."]
         },
         {
-          "text": ["Dogs that are following you come along through portals, and the whistle calls one back from anywhere. If one dies it leaves a grave, and there is a way to bring it back."]
+          "text": ["Dogs that are following you come along through portals, and the Pet Manager lists every dog you own and where it was last seen. A dog that dies leaves a grave, and a ritual there can bring it back."]
         }
       ],
       "links": [
