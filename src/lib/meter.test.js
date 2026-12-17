@@ -46,10 +46,18 @@ const shownAt = (cell) => cell % 10;
 
 describe('rolls', () => {
   it('starts each wheel on the old digit and ends on the new one', () => {
-    for (const [from, to, direction] of [['196', '205', 1], ['8', '2', 1], ['2', '8', -1], ['205', '196', -1]]) {
+    for (const [from, to, direction, start] of [
+      ['196', '205', 1, '196'],
+      ['8', '2', 1, '8'],
+      ['205', '196', -1, '205'],
+      ['1.44K', '1.5K', 1, '14'],
+      ['1.5K', '1.44K', -1, '150'],
+      ['14.2K', '14.21K', 1, '1420'],
+      ['99', '100', 1, '099'],
+    ]) {
       const cells = rolls(from, to, direction);
-      expect(cells.map(([start]) => shownAt(start)).join('')).toBe(from);
-      expect(cells.map(([, end]) => shownAt(end)).join('')).toBe(to);
+      expect(cells.map(([cell]) => shownAt(cell)).join('')).toBe(start);
+      expect(cells.map(([, cell]) => shownAt(cell)).join('')).toBe(to.replace(/\D/g, ''));
     }
   });
 
@@ -82,7 +90,20 @@ describe('rolls', () => {
     ]);
   });
 
-  it('lines digits up from the right and treats new digits as zero', () => {
+  it('lines digits up on the decimal point', () => {
+    expect(rolls('1.44K', '1.5K', 1)).toEqual([
+      [21, 21],
+      [24, 25],
+    ]);
+    expect(rolls('14.2K', '14.21K', 1)).toEqual([
+      [21, 21],
+      [24, 24],
+      [22, 22],
+      [20, 21],
+    ]);
+  });
+
+  it('lines whole numbers up from the right and treats new digits as zero', () => {
     expect(rolls('99', '100', 1)).toEqual([
       [20, 21],
       [9, 20],

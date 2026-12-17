@@ -1,9 +1,8 @@
-import { experimental_AstroContainer as AstroContainer } from 'astro/container';
 import { describe, expect, it } from 'vitest';
 import Home from '../pages/index.astro';
 import palette from '../data/palette.json';
 import { strip } from '../lib/meter.js';
-import { render } from './render.js';
+import { render, renderPage } from './render.js';
 
 const ids = ['about', 'press', 'experience', 'honours', 'projects', 'numbers', 'contact'];
 
@@ -32,7 +31,7 @@ describe('home page', () => {
   });
 
   it('sets the meter digit strip once, on the root element', async () => {
-    const page = await (await AstroContainer.create()).renderToString(Home);
+    const page = await renderPage(Home);
     expect(page.match(/--strip:/g)).toHaveLength(1);
     expect(page).toContain(`<html lang="en" style="--strip: ${strip.replaceAll('"', '&quot;')}">`);
   });

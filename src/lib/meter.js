@@ -1,6 +1,9 @@
 const CELLS = 50;
 const REST = 20;
-const digitsOf = (text) => [...text].filter((char) => /\d/.test(char)).map(Number);
+const split = (text) => {
+  const [whole, fraction = ''] = text.replace(/[^\d.]/g, '').split('.');
+  return { whole, fraction };
+};
 
 export const strip = `"${Array.from({ length: CELLS }, (_, cell) => cell % 10).join('\\A ')}"`;
 
@@ -12,14 +15,18 @@ const wheel = (char) =>
 export const meterHtml = (text) => `<span class="visually-hidden">${text}</span><span aria-hidden="true">${[...text].map(wheel).join('')}</span>`;
 
 export function rolls(fromText, toText, direction) {
-  const before = digitsOf(fromText);
-  const after = digitsOf(toText);
-  const shift = before.length - after.length;
+  const before = split(fromText);
+  const after = split(toText);
+  const wholeWidth = Math.max(before.whole.length, after.whole.length);
+  const fractionWidth = Math.max(before.fraction.length, after.fraction.length);
+  const align = ({ whole, fraction }) => [...(whole.padStart(wholeWidth, '0') + fraction.padEnd(fractionWidth, '0'))].map(Number);
+  const previous = align(before);
+  const first = wholeWidth - after.whole.length;
+  const last = wholeWidth + after.fraction.length;
   let carry = false;
-  return after.map((digit, index) => {
-    const previous = before[index + shift] ?? 0;
-    const steps = ((((digit - previous) * direction) % 10) + 10) % 10 + (carry ? 10 : 0);
-    carry ||= digit !== previous;
-    return [REST + digit - direction * steps, REST + digit];
+  return align(after).flatMap((digit, index) => {
+    const steps = ((((digit - previous[index]) * direction) % 10) + 10) % 10 + (carry ? 10 : 0);
+    carry ||= digit !== previous[index];
+    return index >= first && index < last ? [[REST + digit - direction * steps, REST + digit]] : [];
   });
 }
