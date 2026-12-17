@@ -1,36 +1,42 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { parseNumber } from '../lib/stats.js';
+import { meterHtml, position } from '../lib/meter.js';
 import { startLiveStats } from './live-stats.js';
 
 const url = 'https://stats.test/live.json';
-const text = (selector) => root.querySelector(selector).textContent;
 const respond = (stats) => ({ ok: true, json: async () => stats });
-const markHidden = (hidden) => Object.defineProperty(root, 'hidden', { configurable: true, value: hidden });
+const stat = (path) => doc.querySelector(`[data-stat="${path}"]`);
+const shown = (path) => stat(path).textContent;
+const markHidden = (hidden) => Object.defineProperty(doc, 'hidden', { configurable: true, value: hidden });
 const setHidden = (hidden) => {
   markHidden(hidden);
-  root.dispatchEvent(new Event('visibilitychange'));
+  doc.dispatchEvent(new Event('visibilitychange'));
 };
-const setReducedMotion = (reduce) => vi.spyOn(window, 'matchMedia').mockReturnValue({ matches: reduce });
+const rolled = () => animate.mock.calls.map(([[{ transform: from }, { transform: to }]]) => [from, to]);
 
-let root;
+let doc;
 let fetchJson;
+let animate;
+let reducedMotion;
 
 const start = async (stats) => {
   fetchJson = vi.fn().mockResolvedValue(respond(stats));
-  startLiveStats(root, url, fetchJson);
+  startLiveStats(doc, url, fetchJson);
   await vi.advanceTimersByTimeAsync(0);
 };
 
 beforeEach(() => {
   vi.useFakeTimers();
-  setReducedMotion(false);
-  root = document.implementation.createHTMLDocument();
+  reducedMotion = false;
+  vi.spyOn(window, 'matchMedia').mockImplementation(() => ({ matches: reducedMotion }));
+  animate = vi.fn();
+  doc = document.implementation.createHTMLDocument();
+  vi.spyOn(Element.prototype, 'animate').mockImplementation(animate);
   markHidden(false);
-  root.body.innerHTML = `
-    <span id="installs" data-stat="plugin.installs">1,000</span>
-    <span id="version" data-stat="plugin.version">v1.0.0</span>
-    <span id="downloads" data-stat="modrinth.downloads">667</span>
-    <span id="other">untouched</span>
+  doc.body.innerHTML = `
+    <span data-stat="plugin.installs" data-value="196">${meterHtml('196')}</span>
+    <span data-stat="plugin.version">v1.0.0</span>
+    <span data-stat="plugin.downloads">soon</span>
+    <span data-stat="modrinth.downloads" data-value="667">${meterHtml('667')}</span>
   `;
 });
 
@@ -41,80 +47,70 @@ afterEach(() => {
 
 describe('startLiveStats', () => {
   it('fetches the live stats on start', async () => {
-    await start({ plugin: { installs: 2000 } });
+    await start({});
     expect(fetchJson).toHaveBeenCalledWith(url);
   });
 
-  it('counts a number up to the live value with an ease-out', async () => {
-    await start({ plugin: { installs: 2000 } });
-    await vi.advanceTimersByTimeAsync(400);
-    const midway = parseNumber(text('#installs'));
-    expect(midway).toBeGreaterThan(1500);
-    expect(midway).toBeLessThan(2000);
-    await vi.advanceTimersByTimeAsync(500);
-    expect(text('#installs')).toBe('2,000');
+  it('shows a new number and rolls each wheel forward when it goes up', async () => {
+    await start({ plugin: { installs: 205 } });
+    expect(shown('plugin.installs')).toBe('205');
+    expect(stat('plugin.installs').dataset.value).toBe('205');
+    expect(rolled()).toEqual([
+      [position(21), position(22)],
+      [position(9), position(20)],
+      [position(6), position(25)],
+    ]);
+    expect(animate.mock.calls[0][1]).toEqual({ duration: 1000, easing: expect.any(String), pseudoElement: '::before' });
   });
 
-  it('counts a number down to the live value', async () => {
-    await start({ plugin: { installs: 400 } });
-    await vi.advanceTimersByTimeAsync(400);
-    expect(parseNumber(text('#installs'))).toBeLessThan(1000);
-    await vi.advanceTimersByTimeAsync(500);
-    expect(text('#installs')).toBe('400');
+  it('rolls wheels backward when the number goes down', async () => {
+    await start({ plugin: { installs: 195 } });
+    expect(rolled()).toEqual([[position(26), position(25)]]);
   });
 
-  it('sets numbers straight away when reduced motion is on', async () => {
-    setReducedMotion(true);
-    await start({ plugin: { installs: 2000 } });
-    expect(text('#installs')).toBe('2,000');
+  it('formats big numbers in the meter', async () => {
+    await start({ plugin: { installs: 14204 } });
+    expect(shown('plugin.installs')).toBe('14.2K');
+  });
+
+  it('sets numbers without rolling when reduced motion is on', async () => {
+    reducedMotion = true;
+    await start({ plugin: { installs: 205 } });
+    expect(shown('plugin.installs')).toBe('205');
+    expect(animate).not.toHaveBeenCalled();
+  });
+
+  it('sets a number without rolling when the stat showed text before', async () => {
+    await start({ plugin: { downloads: 1500 } });
+    expect(shown('plugin.downloads')).toBe('1.5K');
+    expect(animate).not.toHaveBeenCalled();
   });
 
   it('swaps text values straight away', async () => {
     await start({ plugin: { version: 'v2.0.0' } });
-    expect(text('#version')).toBe('v2.0.0');
+    expect(stat('plugin.version').textContent).toBe('v2.0.0');
   });
 
-  it('leaves unchanged and missing stats alone', async () => {
-    await start({ plugin: { installs: 1000 } });
-    await vi.advanceTimersByTimeAsync(1000);
-    expect(text('#installs')).toBe('1,000');
-    expect(text('#downloads')).toBe('667');
-    expect(text('#other')).toBe('untouched');
-  });
-
-  it('restarts a running count from where it is when a new value arrives', async () => {
-    await start({ plugin: { installs: 2000 } });
-    await vi.advanceTimersByTimeAsync(400);
-    const midway = text('#installs');
-    fetchJson.mockResolvedValue(respond({ plugin: { installs: 1000 } }));
-    setHidden(false);
-    await vi.advanceTimersByTimeAsync(0);
-    expect(text('#installs')).toBe(midway);
-    await vi.advanceTimersByTimeAsync(900);
-    expect(text('#installs')).toBe('1,000');
-  });
-
-  it('stops a running count when a new value is set straight away', async () => {
-    await start({ plugin: { installs: 2000 } });
-    await vi.advanceTimersByTimeAsync(400);
-    setReducedMotion(true);
-    fetchJson.mockResolvedValue(respond({ plugin: { installs: 1000 } }));
-    setHidden(false);
-    await vi.advanceTimersByTimeAsync(900);
-    expect(text('#installs')).toBe('1,000');
+  it('leaves unchanged and missing stats untouched', async () => {
+    const installs = stat('plugin.installs').firstChild;
+    const version = stat('plugin.version').firstChild;
+    await start({ plugin: { installs: 196, version: 'v1.0.0' } });
+    expect(stat('plugin.installs').firstChild).toBe(installs);
+    expect(stat('plugin.version').firstChild).toBe(version);
+    expect(shown('modrinth.downloads')).toBe('667');
+    expect(animate).not.toHaveBeenCalled();
   });
 
   it('fetches again every five minutes', async () => {
-    await start({ plugin: { installs: 2000 } });
-    fetchJson.mockResolvedValue(respond({ plugin: { installs: 3000 } }));
+    await start({ plugin: { installs: 205 } });
+    fetchJson.mockResolvedValue(respond({ plugin: { installs: 300 } }));
     await vi.advanceTimersByTimeAsync(5 * 60 * 1000);
     expect(fetchJson).toHaveBeenCalledTimes(2);
-    await vi.advanceTimersByTimeAsync(1000);
-    expect(text('#installs')).toBe('3,000');
+    expect(shown('plugin.installs')).toBe('300');
   });
 
   it('stops fetching while the tab is hidden and fetches when it is shown', async () => {
-    await start({ plugin: { installs: 2000 } });
+    await start({});
     setHidden(true);
     await vi.advanceTimersByTimeAsync(20 * 60 * 1000);
     expect(fetchJson).toHaveBeenCalledTimes(1);
@@ -124,23 +120,21 @@ describe('startLiveStats', () => {
 
   it('waits for the tab to be shown before the first fetch', async () => {
     markHidden(true);
-    await start({ plugin: { installs: 2000 } });
+    await start({});
     expect(fetchJson).not.toHaveBeenCalled();
     setHidden(false);
     expect(fetchJson).toHaveBeenCalledTimes(1);
   });
 
   it('keeps the built values when the response is not ok', async () => {
-    fetchJson = vi.fn().mockResolvedValue({ ok: false });
-    startLiveStats(root, url, fetchJson);
-    await vi.advanceTimersByTimeAsync(1000);
-    expect(text('#installs')).toBe('1,000');
+    startLiveStats(doc, url, vi.fn().mockResolvedValue({ ok: false }));
+    await vi.advanceTimersByTimeAsync(0);
+    expect(shown('plugin.installs')).toBe('196');
   });
 
   it('keeps the built values when the request fails', async () => {
-    fetchJson = vi.fn().mockRejectedValue(new Error('offline'));
-    startLiveStats(root, url, fetchJson);
-    await vi.advanceTimersByTimeAsync(1000);
-    expect(text('#installs')).toBe('1,000');
+    startLiveStats(doc, url, vi.fn().mockRejectedValue(new Error('offline')));
+    await vi.advanceTimersByTimeAsync(0);
+    expect(shown('plugin.installs')).toBe('196');
   });
 });

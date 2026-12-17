@@ -3,29 +3,30 @@ import fallbackStats from '../data/live-stats.json';
 import numbers from '../data/numbers.json';
 import projects from '../data/projects.json';
 import site from '../data/site.json';
-import { formatNumber, parseNumber, readStat, statText, withAvailableStats } from './stats.js';
+import { formatNumber, readStat, withAvailableStats } from './stats.js';
 
 const stats = {
   plugin: { installs: 14103, version: 'v1.0.0', missing: null, zero: 0 },
 };
 
 describe('formatNumber', () => {
-  it('groups thousands', () => {
-    expect(formatNumber(14103)).toBe('14,103');
+  it.each([
+    [196, '196'],
+    [1439, '1.44K'],
+    [14204, '14.2K'],
+    [1234567, '1.23M'],
+    [3.14159, '3.14'],
+    [0, '0'],
+  ])('formats %d as %s', (value, text) => {
+    expect(formatNumber(value)).toBe(text);
   });
 
-  it('rounds to a whole number', () => {
-    expect(formatNumber(1499.6)).toBe('1,500');
-  });
-});
-
-describe('parseNumber', () => {
-  it('reads a formatted number back', () => {
-    expect(parseNumber(formatNumber(1234567))).toBe(1234567);
-  });
-
-  it('gives NaN for text that is not a number', () => {
-    expect(parseNumber('v1.0.0')).toBeNaN();
+  it('never needs more than seven characters below a quadrillion', () => {
+    for (let power = 0; power < 15; power++) {
+      for (const value of [10 ** power - 0.001, 10 ** power * 1.23456, 10 ** power * 9.99949]) {
+        expect(formatNumber(value).length).toBeLessThanOrEqual(7);
+      }
+    }
   });
 });
 
@@ -51,24 +52,6 @@ describe('readStat', () => {
   });
 });
 
-describe('statText', () => {
-  it('groups thousands in numbers', () => {
-    expect(statText(stats, 'plugin.installs')).toBe('14,103');
-  });
-
-  it('leaves strings as they are', () => {
-    expect(statText(stats, 'plugin.version')).toBe('v1.0.0');
-  });
-
-  it('returns null for a missing value', () => {
-    expect(statText(stats, 'plugin.missing')).toBeNull();
-  });
-
-  it('formats zero', () => {
-    expect(statText(stats, 'plugin.zero')).toBe('0');
-  });
-});
-
 describe('withAvailableStats', () => {
   it('drops items whose stat is missing', () => {
     const items = [{ stat: 'plugin.installs' }, { stat: 'plugin.missing' }, { stat: 'nope' }];
@@ -87,7 +70,7 @@ describe('site data', () => {
   ];
 
   it.each(referenced)('has a fallback value for $stat', ({ stat }) => {
-    expect(statText(fallbackStats, stat)).toEqual(expect.any(String));
+    expect(readStat(fallbackStats, stat)).not.toBeNull();
   });
 
   it('reads live stats over https', () => {
