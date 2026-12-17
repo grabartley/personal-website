@@ -23,13 +23,21 @@ describe('meterHtml', () => {
     return element;
   };
 
-  it('keeps the text exactly as given', () => {
-    expect(render('14.2K').textContent).toBe('14.2K');
+  it('keeps the text exactly as given, for screen readers and copying', () => {
+    const element = render('14.2K');
+    expect(element.textContent).toBe('14.2K');
+    expect(element.querySelector('.visually-hidden').textContent).toBe('14.2K');
+  });
+
+  it('draws every character in a hidden meter that adds no text', () => {
+    const meter = render('14.2K').querySelector('[aria-hidden="true"]');
+    expect(meter.textContent).toBe('');
+    expect([...meter.children].map((char) => char.dataset.char).join('')).toBe('14.2K');
   });
 
   it('gives each digit a wheel resting on that digit', () => {
     const digits = [...render('14.2K').querySelectorAll('.digit')];
-    expect(digits.map((digit) => digit.textContent)).toEqual(['1', '4', '2']);
+    expect(digits.map((digit) => digit.dataset.char)).toEqual(['1', '4', '2']);
     expect(digits.map((digit) => digit.style.getPropertyValue('--rest'))).toEqual([21, 24, 22].map(position));
   });
 });

@@ -86,6 +86,23 @@ describe('startLiveStats', () => {
     expect(animate).not.toHaveBeenCalled();
   });
 
+  it('keeps the meter when the shown text stays the same', async () => {
+    const wheel = stat('plugin.installs').firstChild;
+    await start({ plugin: { installs: 196.001 } });
+    expect(stat('plugin.installs').firstChild).toBe(wheel);
+    expect(stat('plugin.installs').dataset.value).toBe('196.001');
+  });
+
+  it('shows a number again after the stat was text in between', async () => {
+    await start({ plugin: { installs: 'soon' } });
+    expect(shown('plugin.installs')).toBe('soon');
+    expect(stat('plugin.installs').dataset.value).toBeUndefined();
+    fetchJson.mockResolvedValue(respond({ plugin: { installs: 196 } }));
+    setHidden(false);
+    await vi.advanceTimersByTimeAsync(0);
+    expect(shown('plugin.installs')).toBe('196');
+  });
+
   it('swaps text values straight away', async () => {
     await start({ plugin: { version: 'v2.0.0' } });
     expect(stat('plugin.version').textContent).toBe('v2.0.0');

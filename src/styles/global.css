@@ -185,15 +185,16 @@ h2 {
   container-type: inline-size;
   display: flex;
   flex-wrap: wrap;
-  column-gap: clamp(16px, 3vw, 32px);
+  column-gap: clamp(16px, 2.5vw, 28px);
   border-top: var(--hairline);
 }
 
 .stats > div {
   display: flex;
   flex-direction: column-reverse;
+  flex: 1 1 auto;
   justify-content: flex-end;
-  min-inline-size: 6rem;
+  min-inline-size: 7rem;
   padding-block: 18px;
 }
 
@@ -207,6 +208,7 @@ h2 {
   line-height: 1.4;
   margin-top: 8px;
   contain: inline-size;
+  text-wrap: balance;
 }
 
 @media (prefers-reduced-motion: no-preference) {

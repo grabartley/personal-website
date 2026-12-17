@@ -6,9 +6,9 @@ const ROLL = { duration: 1000, easing: 'cubic-bezier(0.33, 1, 0.68, 1)', pseudoE
 
 function rollTo(element, to) {
   const from = Number(element.dataset.value);
-  if (from === to) return;
   const text = formatNumber(to);
   element.dataset.value = to;
+  if (element.textContent === text) return;
   element.innerHTML = meterHtml(text);
   if (Number.isNaN(from) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const digits = element.querySelectorAll('.digit');
@@ -21,7 +21,10 @@ function applyStats(doc, stats) {
   for (const element of doc.querySelectorAll('[data-stat]')) {
     const value = readStat(stats, element.dataset.stat);
     if (typeof value === 'number') rollTo(element, value);
-    else if (value !== null && element.textContent !== String(value)) element.textContent = String(value);
+    else if (value !== null && element.textContent !== String(value)) {
+      element.textContent = String(value);
+      delete element.dataset.value;
+    }
   }
 }
 

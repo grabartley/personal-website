@@ -13,6 +13,7 @@ import palette from '../data/palette.json';
 import { paletteCss } from '../lib/palette.js';
 import { DARK, LIGHT } from '../lib/theme.js';
 import { themeBootScript } from '../lib/theme-boot.js';
+import { strip } from '../lib/meter.js';
 
 const { title = site.name, description, homeHref, links, noindex = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, site.url);
@@ -20,7 +21,7 @@ const { socialImage } = site;
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" style={`--strip: ${strip}`}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />

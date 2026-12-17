@@ -6,8 +6,10 @@ export const strip = `"${Array.from({ length: CELLS }, (_, cell) => cell % 10).j
 
 export const position = (cell) => `translateY(${(-100 * cell) / CELLS}%)`;
 
-export const meterHtml = (text) =>
-  text.replace(/\d/g, (digit) => `<span class="digit" style="--rest: ${position(REST + Number(digit))}">${digit}</span>`);
+const wheel = (char) =>
+  /\d/.test(char) ? `<span class="digit" data-char="${char}" style="--rest: ${position(REST + Number(char))}"></span>` : `<span data-char="${char}"></span>`;
+
+export const meterHtml = (text) => `<span class="visually-hidden">${text}</span><span aria-hidden="true">${[...text].map(wheel).join('')}</span>`;
 
 export function rolls(fromText, toText, direction) {
   const before = digitsOf(fromText);

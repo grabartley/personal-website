@@ -17,7 +17,7 @@ describe('formatNumber', () => {
     [1234567, '1.23M'],
     [3.14159, '3.14'],
     [0, '0'],
-  ])('formats %d as %s', (value, text) => {
+  ])('formats %s as %s', (value, text) => {
     expect(formatNumber(value)).toBe(text);
   });
 

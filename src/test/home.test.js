@@ -1,6 +1,8 @@
+import { experimental_AstroContainer as AstroContainer } from 'astro/container';
 import { describe, expect, it } from 'vitest';
 import Home from '../pages/index.astro';
 import palette from '../data/palette.json';
+import { strip } from '../lib/meter.js';
 import { render } from './render.js';
 
 const ids = ['about', 'press', 'experience', 'honours', 'projects', 'numbers', 'contact'];
@@ -27,6 +29,12 @@ describe('home page', () => {
     expect(html.querySelector('h1').textContent.trim()).toBe('Graham Bartley');
     expect(html.querySelector('.skip-link').getAttribute('href')).toBe('#main');
     expect(html.querySelector('main#main')).not.toBeNull();
+  });
+
+  it('sets the meter digit strip once, on the root element', async () => {
+    const page = await (await AstroContainer.create()).renderToString(Home);
+    expect(page.match(/--strip:/g)).toHaveLength(1);
+    expect(page).toContain(`<html lang="en" style="--strip: ${strip.replaceAll('"', '&quot;')}">`);
   });
 
   it('shows one live note under every stat list', async () => {
