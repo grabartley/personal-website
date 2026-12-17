@@ -181,20 +181,25 @@ h2 {
 }
 
 .stats {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  --stat-size: clamp(2.125rem, 4vw, 3.25rem);
+  container-type: inline-size;
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: clamp(16px, 2.5vw, 28px);
   border-top: var(--hairline);
 }
 
 .stats > div {
   display: flex;
   flex-direction: column-reverse;
+  flex: 1 1 auto;
   justify-content: flex-end;
-  padding: 18px 16px 18px 0;
+  min-inline-size: 7rem;
+  padding-block: 18px;
 }
 
 .stats dd {
-  font: 700 clamp(2.125rem, 4vw, 3.25rem)/1 var(--serif);
+  font: 700 min(var(--stat-size), 100cqi / 4.5)/1 var(--serif);
   letter-spacing: -0.03em;
 }
 
@@ -202,7 +207,8 @@ h2 {
   font-size: 0.875rem;
   line-height: 1.4;
   margin-top: 8px;
-  max-width: 20ch;
+  contain: inline-size;
+  text-wrap: balance;
 }
 
 @media (prefers-reduced-motion: no-preference) {

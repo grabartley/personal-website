@@ -1,8 +1,40 @@
 ---
 import fallbackStats from '../data/live-stats.json';
-import { statText } from '../lib/stats.js';
+import { meterHtml } from '../lib/meter.js';
+import { formatNumber, readStat } from '../lib/stats.js';
 
 const { path } = Astro.props;
+const value = readStat(fallbackStats, path);
+const isNumber = typeof value === 'number';
 ---
 
-<span data-stat={path}>{statText(fallbackStats, path)}</span>
+<span data-stat={path} data-value={isNumber ? value : undefined}>{isNumber ? <Fragment set:html={meterHtml(formatNumber(value))} /> : value}</span>
+
+<style>
+  span {
+    white-space: nowrap;
+  }
+
+  span :global([data-char])::after {
+    content: attr(data-char);
+  }
+
+  span :global(.digit) {
+    position: relative;
+    display: inline-block;
+    overflow-y: clip;
+  }
+
+  span :global(.digit)::after {
+    visibility: hidden;
+  }
+
+  span :global(.digit)::before {
+    content: var(--strip);
+    position: absolute;
+    inset: 0 -1em auto;
+    white-space: pre;
+    text-align: center;
+    transform: var(--rest);
+  }
+</style>
