@@ -62,7 +62,7 @@ describe('site data', () => {
     ...numbers.stats,
     ...projects.projects.flatMap((project) => [
       ...project.stats,
-      ...project.highlights.flatMap(statSegments),
+      ...project.highlights.flatMap((highlight) => statSegments(highlight.text)),
     ]),
   ];
 

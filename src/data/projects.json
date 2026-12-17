@@ -14,20 +14,88 @@
         { "stat": "voicedDialogue.latestVersion", "label": "latest release" }
       ],
       "highlights": [
-        [
-          "A voice for every NPC, picked to fit its race, gender, age and accent. ",
-          { "stat": "voicedDialogue.characterProfiles" },
-          " named characters have their own voice profile."
-        ],
-        ["Accents that fit the lore for 18 races and 14 regions, and emotion read from the speaker's chat-head."],
-        ["An NPC Voices side panel to change any NPC's accent, style or pace, with import and export to share your setup."],
-        ["Your own character speaks too, with an optional narrator, examine text, and background chatter from nearby NPCs."],
-        ["Dialogue in other languages or speaking styles, from pirate to Shakespeare."],
-        ["Uses Gemini text-to-speech through Google AI Studio or OpenRouter, at about $0.001 a line. Lines you have heard replay for free."]
+        {
+          "text": [
+            "A voice for every NPC, picked to fit its race, gender, age and accent. ",
+            { "stat": "voicedDialogue.characterProfiles" },
+            " named characters have their own voice profile."
+          ]
+        },
+        {
+          "text": ["Accents that fit the lore for 18 races and 14 regions, and emotion read from the speaker's chat-head."]
+        },
+        {
+          "text": ["An NPC Voices side panel to change any NPC's accent, style or pace, with import and export to share your setup."]
+        },
+        {
+          "text": ["Your own character speaks too, with an optional narrator, examine text, and background chatter from nearby NPCs."]
+        },
+        {
+          "text": ["Dialogue in other languages or speaking styles, from pirate to Shakespeare."]
+        },
+        {
+          "text": ["Uses Gemini text-to-speech through Google AI Studio or OpenRouter, at about $0.001 a line. Lines you have heard replay for free."]
+        }
       ],
       "links": [
         { "label": "Plugin Hub", "href": "https://runelite.net/plugin-hub/show/voiced-dialogue" },
         { "label": "Source code", "href": "https://github.com/grabartley/runelite-voiced-dialogue" }
+      ]
+    },
+    {
+      "title": "Dogs Unleashed",
+      "tagline": "A Minecraft mod for anyone who has grown attached to their dog. It adds real breeds to find, train, play with and raise, and they behave like dogs, not just another mob.",
+      "credit": [
+        "All artwork, modelling and animation by ",
+        { "text": "Vitória Vedana", "href": "https://github.com/vitoriavedanaa" },
+        "."
+      ],
+      "banner": "dogs-unleashed-banner.webp",
+      "bannerAlt": "The Dogs Unleashed logo between a dire wolf, a dachshund and a beagle on one side and a husky, a shiba inu and a golden retriever on the other",
+      "stats": [
+        { "stat": "dogsUnleashed.downloads", "label": "Modrinth downloads" },
+        { "stat": "dogsUnleashed.breeds", "label": "dog breeds" },
+        { "stat": "dogsUnleashed.latestVersion", "label": "latest release" }
+      ],
+      "highlights": [
+        {
+          "text": [
+            { "stat": "dogsUnleashed.breeds" },
+            " breeds, each with its own model, animations, size and home in the wild. Between them they have ",
+            { "stat": "dogsUnleashed.coats" },
+            " painted coats, some much rarer than others."
+          ],
+          "image": "dogs-unleashed-coats.webp",
+          "imageAlt": "Portraits of every coat in the mod: beagles, a golden retriever, shiba inus, huskies, dire wolves and dachshunds"
+        },
+        {
+          "text": ["Dogs that behave like dogs. They beg, roll over, play dead and curl up in their own bed at night, and huskies howl at the full moon. Reward a trick with a treat a few times and your dog learns it for good."],
+          "image": "dogs-unleashed-tricks.webp",
+          "imageAlt": "A husky howling, a beagle asleep in its bed, a dachshund begging, a golden retriever bowing to play beside a tennis ball and a shiba inu rolling over"
+        },
+        {
+          "text": ["A command wheel for everyday orders, and a whistle that sends your dog to whatever you are looking at. Give it a scent and it can lead you to ore, buried treasure or a mob."]
+        },
+        {
+          "text": ["Armour, pendants and saddlebags for the trips that need them, and seventeen mob costumes for the ones that don't. Every costume fits every breed."],
+          "image": "dogs-unleashed-costumes.webp",
+          "imageAlt": "Dogs dressed as a mooshroom, a bee, an ender dragon, a spider, an axolotl and a skeleton"
+        },
+        {
+          "text": ["The dire wolf is the rare one. It can only be won over as a pup, by earning its trust while its pack looks on. It then grows through five stages into a mount you can ride."],
+          "image": "dogs-unleashed-dire-wolf.webp",
+          "imageAlt": "The five stages of a dire wolf in a row, from a small pup to a yearling, an adult, a prime and a towering alpha"
+        },
+        {
+          "text": ["Puppies inherit their coat and personality from both parents. A rare coat can stay hidden for generations before it shows, and a puppy of two breeds looks like a mix of both."]
+        },
+        {
+          "text": ["Dogs that are following you come along through portals, and the whistle calls one back from anywhere. If one dies it leaves a grave, and there is a way to bring it back."]
+        }
+      ],
+      "links": [
+        { "label": "Modrinth", "href": "https://modrinth.com/mod/dogs-unleashed" },
+        { "label": "Source code", "href": "https://github.com/grabartley/minecraft-dogs-unleashed" }
       ]
     }
   ]

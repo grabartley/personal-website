@@ -1,4 +1,5 @@
 import { writeFileSync } from 'node:fs';
+import { dogsUnleashedStats } from './dogs-unleashed-stats.mjs';
 
 const GITHUB_TOKEN = process.env.GITHUB_TOKEN;
 const OUT_PATH = process.argv[2] || 'live-stats.json';
@@ -60,6 +61,20 @@ async function getContributionsLastYear() {
   return result.data.user.contributionsCollection.contributionCalendar.totalContributions;
 }
 
+async function getDogsUnleashedRelease() {
+  const repo = 'minecraft-dogs-unleashed';
+  const latestVersion = await getLatestReleaseTag(repo);
+  const assets = 'resources/assets/dogs-unleashed';
+  const [rigProfiles, translations] = await Promise.all([
+    getJson(
+      `https://api.github.com/repos/${GITHUB_USER}/${repo}/contents/src/client/${assets}/rig_profiles?ref=${latestVersion}`,
+      githubHeaders(),
+    ),
+    getJson(`https://raw.githubusercontent.com/${GITHUB_USER}/${repo}/${latestVersion}/src/main/${assets}/lang/en_us.json`),
+  ]);
+  return { latestVersion, rigProfiles, translations };
+}
+
 const MODRINTH_USER = 'grahambartley';
 
 const [
@@ -69,6 +84,7 @@ const [
   npcVoices,
   profiles,
   contributionsLastYear,
+  dogsUnleashedRelease,
   vdMergedPrs,
   llMergedPrs,
   duMergedPrs,
@@ -81,6 +97,7 @@ const [
   getJson('https://raw.githubusercontent.com/grabartley/runelite-voiced-dialogue/main/src/main/resources/npc-voices.json'),
   getJson('https://raw.githubusercontent.com/grabartley/runelite-voiced-dialogue/main/tools/profiles.json'),
   getContributionsLastYear(),
+  getDogsUnleashedRelease(),
   ...PROJECT_REPOS.map(getMergedPrCount),
   getLatestReleaseTag('runelite-voiced-dialogue'),
 ]);
@@ -104,6 +121,7 @@ const stats = {
     npcsVoiced: Object.keys(npcVoices.npcs).length,
     characterProfiles,
   },
+  dogsUnleashed: dogsUnleashedStats({ modrinthProjects, ...dogsUnleashedRelease }),
   modrinth: {
     totalDownloads: totalModDownloads,
     projectCount: modrinthProjects.length,
