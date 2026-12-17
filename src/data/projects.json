@@ -97,6 +97,7 @@
       ],
       "links": [
         { "label": "Modrinth", "href": "https://modrinth.com/mod/dogs-unleashed" },
+        { "label": "CurseForge", "href": "https://www.curseforge.com/minecraft/mc-mods/dogs-unleashed" },
         { "label": "Source code", "href": "https://github.com/grabartley/minecraft-dogs-unleashed" }
       ]
     }
