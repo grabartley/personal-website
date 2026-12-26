@@ -1,0 +1,23 @@
+{
+  "voicedDialogue": {
+    "activeInstalls": 229,
+    "latestVersion": "v1.5.0",
+    "npcsVoiced": 14249,
+    "characterProfiles": 6582
+  },
+  "dogsUnleashed": {
+    "downloads": 1335,
+    "latestVersion": "v0.6.1",
+    "breeds": 6,
+    "coats": 38
+  },
+  "modrinth": {
+    "totalDownloads": 1562,
+    "projectCount": 2
+  },
+  "github": {
+    "yearsOnGitHub": 10,
+    "contributionsLastYear": 5362,
+    "mergedPrsAllProjects": 657
+  }
+}
